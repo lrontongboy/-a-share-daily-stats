@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-23",
+  "errors": {},
+  "notes": [],
+  "prev_trading_day": "2026-12-22",
+  "sh_index": {
+    "close": 3578.63,
+    "pct": -0.68,
+    "amount_yi": 5915.3,
+    "lwr1": 76.73
+  },
+  "sh_main_flow": {
+    "date": "2026-12-23",
+    "net_yi": -232.98,
+    "pct": -3.94
+  },
+  "market_main_flow": {
+    "date": "2026-12-23",
+    "net_yi": -495.7,
+    "abs_int": 495,
+    "direction": "流出"
+  },
+  "gc007": {
+    "amount_yi": 1351.99,
+    "amount_yi_int": 1352
+  },
+  "pboc": {
+    "announcements": [
+      {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122311322015447/index.html",
+        "text": "文章来源： 2026-12-23 14:00:00 打印本页 关闭窗口 人民银行于本周三（12月23日）通过香港金融管理局债务工具中央结算系统（CMU）债券投标平台，以利率招标方式发行了2026年第十二期和第十三期央行票据。具体情况如下： 期次 发行量 （人民币） 期限 中标 利率 2026 年 第 十二 期央行票据 （香港 ） 400 亿元 6 个月 1.40% 2026 年 第 十三 期央行票据 （香港 ） 200 亿元 1年 1.38% 中国人民银行"
+      },
+      {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122308492715676/index.html",
+        "text": "文章来源： 2026-12-23 09:20:30 打印本页 关闭窗口 2026年12月23日中国人民银行以固定利率、数量招标方式开展了1170亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下： 隔夜逆回购操作情况 期限 操作 利率 投标量 中标量 隔夜 1. 25 % 1170 亿元 1170 亿元 中国人民银行"
+      }
+    ],
+    "overnight": 1170,
+    "d7": null,
+    "d14": null,
+    "outright": null
+  },
+  "limit_up": {
+    "total": 32,
+    "cm30": 0,
+    "cm20": 2,
+    "cm10": 30,
+    "text": "0-2-30"
+  },
+  "ladder_counts": {
+    "2": 4,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0
+  },
+  "hot_industries": [
+    {
+      "industry": "汽车零部",
+      "count": 4
+    },
+    {
+      "industry": "家居用品",
+      "count": 3
+    }
+  ],
+  "zt_list": [
+    {
+      "code": "000795",
+      "name": "英洛华",
+      "lbc": 2,
+      "industry": "金属新材",
+      "first_seal": 92500,
+      "breaks": 4
+    },
+    {
+      "code": "002005",
+      "name": "德豪润达",
+      "lbc": 1,
+      "industry": "小家电",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "002969",
+      "name": "嘉美包装",
+      "lbc": 1,
+      "industry": "包装印刷",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "lbc": 5,
+      "industry": "房地产开",
+      "first_seal": 93000,
+      "breaks": 0
+    },
+    {
+      "code": "002918",
+      "name": "蒙娜丽莎",
+      "lbc": 2,
+      "industry": "家居用品",
+      "first_seal": 93000,
+      "breaks": 2
+    },
+    {
+      "code": "603221",
+      "name": "爱丽家居",
+      "lbc": 1,
+      "industry": "家居用品",
+      "first_seal": 93019,
+      "breaks": 0
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 93057,
+      "breaks": 0
+    },
+    {
+      "code": "002101",
+      "name": "广东鸿图",
+      "lbc": 2,
+      "industry": "汽车零部",
+      "first_seal": 93403,
+      "breaks": 0
+    },
+    {
+      "code": "605108",
+      "name": "同庆楼",
+      "lbc": 1,
+      "industry": "酒店餐饮",
+      "first_seal": 93452,
+      "breaks": 1
+    },
+    {
+      "code": "002584",
+      "name": "西陇科学",
+      "lbc": 1,
+      "industry": "电子化学",
+      "first_seal": 93457,
+      "breaks": 4
+    },
+    {
+      "code": "002519",
+      "name": "银河电子",
+      "lbc": 1,
+      "industry": "军工电子",
+      "first_seal": 93533,
+      "breaks": 0
+    },
+    {
+      "code": "003043",
+      "name": "华亚智能",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 93536,
+      "breaks": 1
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 93815,
+      "breaks": 8
+    },
+    {
+      "code": "603578",
+      "name": "三星新材",
+      "lbc": 1,
+      "industry": "家电零部",
+      "first_seal": 93947,
+      "breaks": 2
+    },
+    {
+      "code": "301655",
+      "name": "绿控传动",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 94245,
+      "breaks": 5
+    },
+    {
+      "code": "002191",
+      "name": "劲嘉股份",
+      "lbc": 1,
+      "industry": "包装印刷",
+      "first_seal": 94251,
+      "breaks": 2
+    },
+    {
+      "code": "001296",
+      "name": "长江材料",
+      "lbc": 1,
+      "industry": "非金属材",
+      "first_seal": 94324,
+      "breaks": 2
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "lbc": 1,
+      "industry": "农产品加",
+      "first_seal": 94330,
+      "breaks": 1
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 94636,
+      "breaks": 10
+    },
+    {
+      "code": "603307",
+      "name": "扬州金泉",
+      "lbc": 1,
+      "industry": "服装家纺",
+      "first_seal": 94852,
+      "breaks": 1
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "lbc": 1,
+      "industry": "物流",
+      "first_seal": 95727,
+      "breaks": 5
+    },
+    {
+      "code": "603880",
+      "name": "南卫股份",
+      "lbc": 1,
+      "industry": "医疗器械",
+      "first_seal": 100458,
+      "breaks": 3
+    },
+    {
+      "code": "600467",
+      "name": "好当家",
+      "lbc": 1,
+      "industry": "渔业",
+      "first_seal": 102159,
+      "breaks": 0
+    },
+    {
+      "code": "603696",
+      "name": "安记食品",
+      "lbc": 2,
+      "industry": "调味发酵",
+      "first_seal": 103207,
+      "breaks": 0
+    },
+    {
+      "code": "603122",
+      "name": "合富中国",
+      "lbc": 1,
+      "industry": "医药商业",
+      "first_seal": 110121,
+      "breaks": 1
+    },
+    {
+      "code": "001278",
+      "name": "一彬科技",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 130003,
+      "breaks": 0
+    },
+    {
+      "code": "003012",
+      "name": "东鹏控股",
+      "lbc": 1,
+      "industry": "家居用品",
+      "first_seal": 130624,
+      "breaks": 8
+    },
+    {
+      "code": "002242",
+      "name": "九阳股份",
+      "lbc": 1,
+      "industry": "小家电",
+      "first_seal": 132257,
+      "breaks": 4
+    },
+    {
+      "code": "603335",
+      "name": "迪生力",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 140733,
+      "breaks": 0
+    },
+    {
+      "code": "003039",
+      "name": "顺控发展",
+      "lbc": 1,
+      "industry": "环境治理",
+      "first_seal": 143036,
+      "breaks": 0
+    },
+    {
+      "code": "002696",
+      "name": "百洋股份",
+      "lbc": 1,
+      "industry": "饲料",
+      "first_seal": 143057,
+      "breaks": 2
+    },
+    {
+      "code": "300056",
+      "name": "中创环保",
+      "lbc": 1,
+      "industry": "环保设备",
+      "first_seal": 144051,
+      "breaks": 1
+    }
+  ],
+  "limit_down_pool": {
+    "total": 24,
+    "codes": [
+      "601777",
+      "003013",
+      "603163",
+      "603580",
+      "002036",
+      "603255",
+      "600877",
+      "000572",
+      "000890",
+      "603668",
+      "600325",
+      "000586",
+      "603261",
+      "002931",
+      "600606",
+      "002045",
+      "603955",
+      "600376",
+      "000926",
+      "002607",
+      "002269",
+      "605255",
+      "002146",
+      "600567"
+    ]
+  },
+  "margin": {
+    "date": "2026-12-23",
+    "net_buy_yi": -88.53,
+    "balance_yi": 21852.92
+  },
+  "if_positions": {
+    "contract": "IF2701",
+    "long": 12376,
+    "long_chg": 296,
+    "short": 9301,
+    "short_chg": 595,
+    "total_long": null,
+    "all": {
+      "IF2701": {
+        "long": 12376,
+        "long_chg": 296,
+        "short": 9301,
+        "short_chg": 595,
+        "total_long": null
+      },
+      "IF2703": {
+        "long": 16588,
+        "long_chg": -1355,
+        "short": 28368,
+        "short_chg": -1122,
+        "total_long": null
+      },
+      "IF2706": {
+        "long": 5296,
+        "long_chg": -174,
+        "short": 16497,
+        "short_chg": -172,
+        "total_long": null
+      }
+    }
+  },
+  "market_daily": {
+    "source": "sina_spot",
+    "yizi_codes": [
+      "sz.002005",
+      "sz.002969"
+    ],
+    "yizi_non_st": [
+      "sz.002005",
+      "sz.002969"
+    ],
+    "down_20cm_limit": 2,
+    "down_10pct_like": 32,
+    "down_10_to_20": 9,
+    "down_10cm_limit": 24,
+    "st_limit_down": 24,
+    "universe": 5214
+  },
+  "ladder_text": "4+0+0+1+0+0+2",
+  "down_text": "-2+32+9"
+}

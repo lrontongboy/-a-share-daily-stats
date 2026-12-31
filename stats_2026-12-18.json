@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-18",
+  "errors": {},
+  "notes": [],
+  "prev_trading_day": "2026-12-17",
+  "sh_index": {
+    "close": 3619.74,
+    "pct": 0.1,
+    "amount_yi": 6204.27
+  },
+  "sh_main_flow": {
+    "date": "2026-12-18",
+    "net_yi": -145.97,
+    "pct": -2.35
+  },
+  "market_main_flow": {
+    "date": "2026-12-18",
+    "net_yi": -347.8,
+    "abs_int": 347,
+    "direction": "流出"
+  },
+  "gc007": {
+    "amount_yi": 1497.73,
+    "amount_yi_int": 1498
+  },
+  "pboc": {
+    "announcements": [
+      {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121808511469362/index.html",
+        "text": "文章来源： 2026-12-18 09:20:30 打印本页 关闭窗口 2026年12月18日中国人民银行以固定利率、数量招标方式开展了2465亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下： 隔夜逆回购操作情况 期限 操作 利率 投标量 中标量 隔夜 1. 25 % 2465 亿元 2465 亿元 中国人民银行"
+      }
+    ],
+    "overnight": 2465,
+    "d7": null,
+    "d14": null,
+    "outright": null
+  },
+  "limit_up": {
+    "total": 50,
+    "cm30": 0,
+    "cm20": 4,
+    "cm10": 46,
+    "text": "0-4-46"
+  },
+  "ladder_counts": {
+    "2": 8,
+    "3": 2,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "hot_industries": [
+    {
+      "industry": "电力",
+      "count": 4
+    },
+    {
+      "industry": "IT服务",
+      "count": 4
+    },
+    {
+      "industry": "通信设备",
+      "count": 3
+    },
+    {
+      "industry": "化学制药",
+      "count": 3
+    },
+    {
+      "industry": "半导体",
+      "count": 3
+    }
+  ],
+  "zt_list": [
+    {
+      "code": "002045",
+      "name": "国光电器",
+      "lbc": 3,
+      "industry": "消费电子",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "002583",
+      "name": "海能达",
+      "lbc": 2,
+      "industry": "通信设备",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "002660",
+      "name": "茂硕电源",
+      "lbc": 2,
+      "industry": "消费电子",
+      "first_seal": 93000,
+      "breaks": 0
+    },
+    {
+      "code": "000586",
+      "name": "汇源通信",
+      "lbc": 3,
+      "industry": "通信设备",
+      "first_seal": 93003,
+      "breaks": 5
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "lbc": 2,
+      "industry": "房地产开",
+      "first_seal": 93003,
+      "breaks": 4
+    },
+    {
+      "code": "000881",
+      "name": "中广核技",
+      "lbc": 2,
+      "industry": "化学制品",
+      "first_seal": 93009,
+      "breaks": 1
+    },
+    {
+      "code": "603069",
+      "name": "海汽集团",
+      "lbc": 1,
+      "industry": "铁路公路",
+      "first_seal": 93032,
+      "breaks": 0
+    },
+    {
+      "code": "000796",
+      "name": "凯撒旅业",
+      "lbc": 1,
+      "industry": "旅游及景",
+      "first_seal": 93051,
+      "breaks": 2
+    },
+    {
+      "code": "002617",
+      "name": "露笑科技",
+      "lbc": 1,
+      "industry": "电力",
+      "first_seal": 93142,
+      "breaks": 1
+    },
+    {
+      "code": "002163",
+      "name": "海南发展",
+      "lbc": 1,
+      "industry": "装修装饰",
+      "first_seal": 93212,
+      "breaks": 0
+    },
+    {
+      "code": "300078",
+      "name": "思创智联",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 93227,
+      "breaks": 4
+    },
+    {
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "lbc": 1,
+      "industry": "旅游及景",
+      "first_seal": 93239,
+      "breaks": 0
+    },
+    {
+      "code": "605188",
+      "name": "国光连锁",
+      "lbc": 1,
+      "industry": "一般零售",
+      "first_seal": 93433,
+      "breaks": 2
+    },
+    {
+      "code": "002255",
+      "name": "海陆重工",
+      "lbc": 1,
+      "industry": "其他电源",
+      "first_seal": 93621,
+      "breaks": 3
+    },
+    {
+      "code": "000721",
+      "name": "西安饮食",
+      "lbc": 1,
+      "industry": "酒店餐饮",
+      "first_seal": 93645,
+      "breaks": 2
+    },
+    {
+      "code": "002724",
+      "name": "海洋王",
+      "lbc": 2,
+      "industry": "照明设备",
+      "first_seal": 93733,
+      "breaks": 0
+    },
+    {
+      "code": "603668",
+      "name": "天马科技",
+      "lbc": 1,
+      "industry": "饲料",
+      "first_seal": 93833,
+      "breaks": 0
+    },
+    {
+      "code": "603163",
+      "name": "圣晖集成",
+      "lbc": 1,
+      "industry": "专业工程",
+      "first_seal": 94057,
+      "breaks": 0
+    },
+    {
+      "code": "002031",
+      "name": "巨轮智能",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 94606,
+      "breaks": 0
+    },
+    {
+      "code": "603109",
+      "name": "神驰机电",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 94712,
+      "breaks": 6
+    },
+    {
+      "code": "603578",
+      "name": "三星新材",
+      "lbc": 2,
+      "industry": "家电零部",
+      "first_seal": 94807,
+      "breaks": 6
+    },
+    {
+      "code": "002248",
+      "name": "华东数控",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 95021,
+      "breaks": 1
+    },
+    {
+      "code": "002696",
+      "name": "百洋股份",
+      "lbc": 1,
+      "industry": "饲料",
+      "first_seal": 95106,
+      "breaks": 0
+    },
+    {
+      "code": "002320",
+      "name": "海峡股份",
+      "lbc": 1,
+      "industry": "航运港口",
+      "first_seal": 95139,
+      "breaks": 0
+    },
+    {
+      "code": "300086",
+      "name": "康芝药业",
+      "lbc": 1,
+      "industry": "化学制药",
+      "first_seal": 95236,
+      "breaks": 1
+    },
+    {
+      "code": "603360",
+      "name": "百傲化学",
+      "lbc": 1,
+      "industry": "农化制品",
+      "first_seal": 95326,
+      "breaks": 0
+    },
+    {
+      "code": "000566",
+      "name": "海南海药",
+      "lbc": 1,
+      "industry": "化学制药",
+      "first_seal": 95336,
+      "breaks": 1
+    },
+    {
+      "code": "000572",
+      "name": "海马汽车",
+      "lbc": 1,
+      "industry": "乘用车",
+      "first_seal": 95521,
+      "breaks": 0
+    },
+    {
+      "code": "002682",
+      "name": "龙洲股份",
+      "lbc": 1,
+      "industry": "物流",
+      "first_seal": 95554,
+      "breaks": 1
+    },
+    {
+      "code": "603307",
+      "name": "扬州金泉",
+      "lbc": 1,
+      "industry": "服装家纺",
+      "first_seal": 95919,
+      "breaks": 10
+    },
+    {
+      "code": "000955",
+      "name": "欣龙控股",
+      "lbc": 1,
+      "industry": "纺织制造",
+      "first_seal": 100824,
+      "breaks": 13
+    },
+    {
+      "code": "002693",
+      "name": "双成药业",
+      "lbc": 1,
+      "industry": "化学制药",
+      "first_seal": 100830,
+      "breaks": 2
+    },
+    {
+      "code": "002119",
+      "name": "康强电子",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 101306,
+      "breaks": 2
+    },
+    {
+      "code": "002258",
+      "name": "利尔化学",
+      "lbc": 1,
+      "industry": "农化制品",
+      "first_seal": 102439,
+      "breaks": 4
+    },
+    {
+      "code": "001317",
+      "name": "三羊马",
+      "lbc": 2,
+      "industry": "物流",
+      "first_seal": 102439,
+      "breaks": 0
+    },
+    {
+      "code": "002609",
+      "name": "捷顺科技",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 102736,
+      "breaks": 2
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 104527,
+      "breaks": 0
+    },
+    {
+      "code": "002368",
+      "name": "太极股份",
+      "lbc": 2,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 105018,
+      "breaks": 3
+    },
+    {
+      "code": "002565",
+      "name": "顺灏股份",
+      "lbc": 1,
+      "industry": "包装印刷",
+      "first_seal": 110224,
+      "breaks": 1
+    },
+    {
+      "code": "600868",
+      "name": "梅雁吉祥",
+      "lbc": 1,
+      "industry": "电力",
+      "first_seal": 110554,
+      "breaks": 0
+    },
+    {
+      "code": "600396",
+      "name": "华电辽能",
+      "lbc": 1,
+      "industry": "电力",
+      "first_seal": 111423,
+      "breaks": 2
+    },
+    {
+      "code": "600719",
+      "name": "大连热电",
+      "lbc": 1,
+      "industry": "电力",
+      "first_seal": 111854,
+      "breaks": 11
+    },
+    {
+      "code": "002642",
+      "name": "荣联科技",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 112418,
+      "breaks": 2
+    },
+    {
+      "code": "600658",
+      "name": "电子城",
+      "lbc": 1,
+      "industry": "房地产开",
+      "first_seal": 130127,
+      "breaks": 0
+    },
+    {
+      "code": "300056",
+      "name": "中创环保",
+      "lbc": 1,
+      "industry": "环保设备",
+      "first_seal": 134245,
+      "breaks": 14
+    },
+    {
+      "code": "603316",
+      "name": "诚邦股份",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 134552,
+      "breaks": 0
+    },
+    {
+      "code": "603690",
+      "name": "至纯科技",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 135251,
+      "breaks": 0
+    },
+    {
+      "code": "300518",
+      "name": "新迅达",
+      "lbc": 1,
+      "industry": "互联网电",
+      "first_seal": 140536,
+      "breaks": 2
+    },
+    {
+      "code": "000635",
+      "name": "英 力 特",
+      "lbc": 1,
+      "industry": "化学原料",
+      "first_seal": 141015,
+      "breaks": 3
+    },
+    {
+      "code": "002005",
+      "name": "德豪润达",
+      "lbc": 1,
+      "industry": "小家电",
+      "first_seal": 142757,
+      "breaks": 1
+    }
+  ],
+  "limit_down_pool": {
+    "total": 12,
+    "codes": [
+      "600567",
+      "000926",
+      "000811",
+      "000048",
+      "603009",
+      "002482",
+      "002269",
+      "002146",
+      "600606",
+      "300427",
+      "002506",
+      "000656"
+    ]
+  },
+  "market_daily": {
+    "yizi_codes": [
+      "sz.002045",
+      "sz.002547",
+      "sz.002583"
+    ],
+    "yizi_non_st": [
+      "sz.002045",
+      "sz.002583"
+    ],
+    "down_20cm_limit": 3,
+    "down_10pct_like": 28,
+    "down_10_to_20": 9,
+    "down_10cm_limit": 11,
+    "st_limit_down": 16,
+    "universe": 5218
+  },
+  "ladder_text": "8+2+0+0+0+0+2",
+  "down_text": "-3+28+9",
+  "margin": {
+    "date": "2026-12-18",
+    "net_buy_yi": -64.99,
+    "balance_yi": 21974.84
+  },
+  "if_positions": {
+    "contract": "IF2701",
+    "long": 10847,
+    "long_chg": 1631,
+    "short": 8564,
+    "short_chg": 1000,
+    "total_long": null,
+    "all": {
+      "IF2612": {
+        "long": 0,
+        "long_chg": -8077,
+        "short": 0,
+        "short_chg": -5253,
+        "total_long": null
+      },
+      "IF2701": {
+        "long": 10847,
+        "long_chg": 1631,
+        "short": 8564,
+        "short_chg": 1000,
+        "total_long": null
+      },
+      "IF2703": {
+        "long": 16757,
+        "long_chg": 2923,
+        "short": 28991,
+        "short_chg": 2390,
+        "total_long": null
+      },
+      "IF2706": {
+        "long": 4733,
+        "long_chg": -363,
+        "short": 15380,
+        "short_chg": -154,
+        "total_long": null
+      }
+    }
+  }
+}
