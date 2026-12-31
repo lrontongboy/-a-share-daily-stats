@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+cache/
+backup_*/
+fallback_*/
+preview*/
+*.pkl
+.hithink_api_key
+web/.dropfly_api_key
+.env
+.env.*
+*.log

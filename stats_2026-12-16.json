@@ -1,0 +1,408 @@
+{
+  "date": "2026-12-16",
+  "errors": {},
+  "notes": [],
+  "prev_trading_day": "2026-12-15",
+  "sh_index": {
+    "close": 3622.14,
+    "pct": -0.15,
+    "amount_yi": 6620.28
+  },
+  "sh_main_flow": {
+    "date": "2026-12-16",
+    "net_yi": -69.89,
+    "pct": -1.06
+  },
+  "market_main_flow": {
+    "date": "2026-12-16",
+    "net_yi": -46.47,
+    "abs_int": 46,
+    "direction": "流出"
+  },
+  "gc007": {
+    "amount_yi": 1188.98,
+    "amount_yi_int": 1189
+  },
+  "pboc": {
+    "announcements": [
+      {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121608502130845/index.html",
+        "text": "文章来源： 2026-12-16 09:20:30 打印本页 关闭窗口 2026年12月16日中国人民银行以固定利率、数量招标方式开展了535亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下： 隔夜逆回购操作情况 期限 操作 利率 投标量 中标量 隔夜 1. 25 % 535 亿元 535 亿元 中国人民银行"
+      }
+    ],
+    "overnight": 535,
+    "d7": null,
+    "d14": null,
+    "outright": null
+  },
+  "limit_up": {
+    "total": 32,
+    "cm30": 0,
+    "cm20": 3,
+    "cm10": 29,
+    "text": "0-3-29"
+  },
+  "ladder_counts": {
+    "2": 4,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "hot_industries": [
+    {
+      "industry": "汽车零部",
+      "count": 3
+    }
+  ],
+  "zt_list": [
+    {
+      "code": "600376",
+      "name": "首开股份",
+      "lbc": 3,
+      "industry": "房地产开",
+      "first_seal": 92501,
+      "breaks": 0
+    },
+    {
+      "code": "601777",
+      "name": "千里科技",
+      "lbc": 1,
+      "industry": "乘用车",
+      "first_seal": 92501,
+      "breaks": 0
+    },
+    {
+      "code": "002133",
+      "name": "广宇集团",
+      "lbc": 2,
+      "industry": "房地产开",
+      "first_seal": 93000,
+      "breaks": 0
+    },
+    {
+      "code": "002045",
+      "name": "国光电器",
+      "lbc": 1,
+      "industry": "消费电子",
+      "first_seal": 93000,
+      "breaks": 0
+    },
+    {
+      "code": "003021",
+      "name": "兆威机电",
+      "lbc": 2,
+      "industry": "电机Ⅱ",
+      "first_seal": 93139,
+      "breaks": 1
+    },
+    {
+      "code": "300508",
+      "name": "维宏股份",
+      "lbc": 1,
+      "industry": "计算机设",
+      "first_seal": 93209,
+      "breaks": 2
+    },
+    {
+      "code": "000676",
+      "name": "智度股份",
+      "lbc": 1,
+      "industry": "广告营销",
+      "first_seal": 93248,
+      "breaks": 1
+    },
+    {
+      "code": "000676",
+      "name": "智度股份",
+      "lbc": 1,
+      "industry": "广告营销",
+      "first_seal": 93248,
+      "breaks": 1
+    },
+    {
+      "code": "603728",
+      "name": "鸣志电器",
+      "lbc": 1,
+      "industry": "电机Ⅱ",
+      "first_seal": 93323,
+      "breaks": 1
+    },
+    {
+      "code": "002692",
+      "name": "远程股份",
+      "lbc": 1,
+      "industry": "电网设备",
+      "first_seal": 93430,
+      "breaks": 5
+    },
+    {
+      "code": "000068",
+      "name": "华控赛格",
+      "lbc": 1,
+      "industry": "环境治理",
+      "first_seal": 93542,
+      "breaks": 0
+    },
+    {
+      "code": "603196",
+      "name": "璞源材料",
+      "lbc": 1,
+      "industry": "电池",
+      "first_seal": 93838,
+      "breaks": 1
+    },
+    {
+      "code": "002472",
+      "name": "双环传动",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 94012,
+      "breaks": 13
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 94254,
+      "breaks": 1
+    },
+    {
+      "code": "000818",
+      "name": "航锦科技",
+      "lbc": 1,
+      "industry": "化学原料",
+      "first_seal": 94818,
+      "breaks": 1
+    },
+    {
+      "code": "000546",
+      "name": "金圆股份",
+      "lbc": 1,
+      "industry": "环境治理",
+      "first_seal": 95012,
+      "breaks": 0
+    },
+    {
+      "code": "600877",
+      "name": "电科芯片",
+      "lbc": 2,
+      "industry": "半导体",
+      "first_seal": 95114,
+      "breaks": 0
+    },
+    {
+      "code": "603933",
+      "name": "睿能科技",
+      "lbc": 1,
+      "industry": "自动化设",
+      "first_seal": 95430,
+      "breaks": 0
+    },
+    {
+      "code": "300608",
+      "name": "思特奇",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 95436,
+      "breaks": 0
+    },
+    {
+      "code": "603399",
+      "name": "永杉锂业",
+      "lbc": 1,
+      "industry": "能源金属",
+      "first_seal": 95952,
+      "breaks": 1
+    },
+    {
+      "code": "603926",
+      "name": "铁流股份",
+      "lbc": 2,
+      "industry": "汽车零部",
+      "first_seal": 104418,
+      "breaks": 1
+    },
+    {
+      "code": "601908",
+      "name": "京运通",
+      "lbc": 1,
+      "industry": "电力",
+      "first_seal": 104704,
+      "breaks": 1
+    },
+    {
+      "code": "000586",
+      "name": "汇源通信",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 110427,
+      "breaks": 1
+    },
+    {
+      "code": "600793",
+      "name": "宜宾纸业",
+      "lbc": 1,
+      "industry": "造纸",
+      "first_seal": 111906,
+      "breaks": 3
+    },
+    {
+      "code": "002641",
+      "name": "公元股份",
+      "lbc": 1,
+      "industry": "装修建材",
+      "first_seal": 130006,
+      "breaks": 0
+    },
+    {
+      "code": "600592",
+      "name": "龙溪股份",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 130119,
+      "breaks": 0
+    },
+    {
+      "code": "002009",
+      "name": "远程股份",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 130218,
+      "breaks": 1
+    },
+    {
+      "code": "002979",
+      "name": "雷赛智能",
+      "lbc": 1,
+      "industry": "自动化设",
+      "first_seal": 131209,
+      "breaks": 3
+    },
+    {
+      "code": "301391",
+      "name": "卡莱特",
+      "lbc": 1,
+      "industry": "计算机设",
+      "first_seal": 131957,
+      "breaks": 0
+    },
+    {
+      "code": "002467",
+      "name": "二六三",
+      "lbc": 1,
+      "industry": "通信服务",
+      "first_seal": 142839,
+      "breaks": 3
+    },
+    {
+      "code": "603098",
+      "name": "森特股份",
+      "lbc": 1,
+      "industry": "专业工程",
+      "first_seal": 143208,
+      "breaks": 0
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 144851,
+      "breaks": 0
+    }
+  ],
+  "limit_down_pool": {
+    "total": 25,
+    "codes": [
+      "605255",
+      "600396",
+      "000890",
+      "603657",
+      "603629",
+      "000759",
+      "605577",
+      "603137",
+      "000521",
+      "002771",
+      "603191",
+      "000525",
+      "600712",
+      "600467",
+      "601086",
+      "600173",
+      "002642",
+      "000158",
+      "000888",
+      "000530",
+      "000721",
+      "002015",
+      "002506",
+      "002685",
+      "000656"
+    ]
+  },
+  "market_daily": {
+    "yizi_codes": [
+      "sh.600376",
+      "sh.601777"
+    ],
+    "yizi_non_st": [
+      "sh.600376",
+      "sh.601777"
+    ],
+    "down_20cm_limit": 1,
+    "down_10pct_like": 42,
+    "down_10_to_20": 4,
+    "down_10cm_limit": 26,
+    "st_limit_down": 16,
+    "universe": 5217
+  },
+  "ladder_text": "4+1+0+0+0+0+2",
+  "down_text": "-1+42+4",
+  "margin": {
+    "date": "2026-12-16",
+    "net_buy_yi": -6.47,
+    "balance_yi": 22006.17
+  },
+  "if_positions": {
+    "contract": "IF2612",
+    "long": 12889,
+    "long_chg": -2304,
+    "short": 9645,
+    "short_chg": -6239,
+    "total_long": null,
+    "all": {
+      "IF2612": {
+        "long": 12889,
+        "long_chg": -2304,
+        "short": 9645,
+        "short_chg": -6239,
+        "total_long": null
+      },
+      "IF2701": {
+        "long": 7928,
+        "long_chg": 2492,
+        "short": 7133,
+        "short_chg": 2224,
+        "total_long": null
+      },
+      "IF2703": {
+        "long": 13096,
+        "long_chg": 1312,
+        "short": 25908,
+        "short_chg": 3170,
+        "total_long": null
+      },
+      "IF2706": {
+        "long": 5015,
+        "long_chg": -37,
+        "short": 14723,
+        "short_chg": 2059,
+        "total_long": null
+      }
+    }
+  }
+}

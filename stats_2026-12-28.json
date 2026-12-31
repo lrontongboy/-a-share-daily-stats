@@ -1,0 +1,532 @@
+{
+  "date": "2026-12-28",
+  "errors": {},
+  "notes": [],
+  "prev_trading_day": "2026-12-25",
+  "sh_index": {
+    "close": 3553.67,
+    "pct": -0.11,
+    "amount_yi": 5205.28,
+    "lwr1": 86.75
+  },
+  "sh_main_flow": {
+    "date": "2026-12-28",
+    "net_yi": -46.88,
+    "pct": -0.9
+  },
+  "market_main_flow": {
+    "date": "2026-12-28",
+    "net_yi": -137.93,
+    "abs_int": 137,
+    "direction": "流出"
+  },
+  "gc007": {
+    "amount_yi": 2159.92,
+    "amount_yi_int": 2160
+  },
+  "pboc": {
+    "announcements": [
+      {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122808504323131/index.html",
+        "text": "文章来源： 2026-12-28 09:20:30 打印本页 关闭窗口 2026年12月28日中国人民银行以固定利率、数量招标方式开展了560亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下： 隔夜逆回购操作情况 期限 操作 利率 投标量 中标量 隔夜 1. 25 % 560 亿元 560 亿元 中国人民银行"
+      }
+    ],
+    "overnight": 560,
+    "d7": null,
+    "d14": null,
+    "outright": null
+  },
+  "limit_up": {
+    "total": 44,
+    "cm30": 0,
+    "cm20": 3,
+    "cm10": 41,
+    "text": "0-3-41"
+  },
+  "ladder_counts": {
+    "2": 5,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "hot_industries": [
+    {
+      "industry": "通用设备",
+      "count": 4
+    },
+    {
+      "industry": "专用设备",
+      "count": 4
+    },
+    {
+      "industry": "电池",
+      "count": 3
+    },
+    {
+      "industry": "通信设备",
+      "count": 3
+    }
+  ],
+  "zt_list": [
+    {
+      "code": "002212",
+      "name": "天融信",
+      "lbc": 3,
+      "industry": "软件开发",
+      "first_seal": 92500,
+      "breaks": 3
+    },
+    {
+      "code": "600135",
+      "name": "乐凯胶片",
+      "lbc": 1,
+      "industry": "塑料",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "600120",
+      "name": "浙江东方",
+      "lbc": 2,
+      "industry": "多元金融",
+      "first_seal": 93005,
+      "breaks": 0
+    },
+    {
+      "code": "000837",
+      "name": "秦川机床",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 93012,
+      "breaks": 9
+    },
+    {
+      "code": "600665",
+      "name": "天地源",
+      "lbc": 1,
+      "industry": "房地产开",
+      "first_seal": 93014,
+      "breaks": 1
+    },
+    {
+      "code": "605566",
+      "name": "福莱蒽特",
+      "lbc": 1,
+      "industry": "化学制品",
+      "first_seal": 93040,
+      "breaks": 1
+    },
+    {
+      "code": "600241",
+      "name": "时代万恒",
+      "lbc": 1,
+      "industry": "电池",
+      "first_seal": 93118,
+      "breaks": 2
+    },
+    {
+      "code": "002520",
+      "name": "日发精机",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 93121,
+      "breaks": 0
+    },
+    {
+      "code": "000695",
+      "name": "滨海能源",
+      "lbc": 1,
+      "industry": "电池",
+      "first_seal": 93142,
+      "breaks": 0
+    },
+    {
+      "code": "603595",
+      "name": "东尼电子",
+      "lbc": 1,
+      "industry": "消费电子",
+      "first_seal": 93238,
+      "breaks": 1
+    },
+    {
+      "code": "002645",
+      "name": "华宏科技",
+      "lbc": 2,
+      "industry": "环境治理",
+      "first_seal": 93339,
+      "breaks": 0
+    },
+    {
+      "code": "000908",
+      "name": "石药景峰",
+      "lbc": 1,
+      "industry": "化学制药",
+      "first_seal": 93418,
+      "breaks": 3
+    },
+    {
+      "code": "603026",
+      "name": "石大胜华",
+      "lbc": 1,
+      "industry": "电池",
+      "first_seal": 93453,
+      "breaks": 3
+    },
+    {
+      "code": "000890",
+      "name": "法尔胜",
+      "lbc": 1,
+      "industry": "环保设备",
+      "first_seal": 93503,
+      "breaks": 0
+    },
+    {
+      "code": "002045",
+      "name": "国光电器",
+      "lbc": 1,
+      "industry": "消费电子",
+      "first_seal": 93506,
+      "breaks": 5
+    },
+    {
+      "code": "301053",
+      "name": "远信工业",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 93509,
+      "breaks": 2
+    },
+    {
+      "code": "002522",
+      "name": "浙江众成",
+      "lbc": 1,
+      "industry": "塑料",
+      "first_seal": 93815,
+      "breaks": 0
+    },
+    {
+      "code": "603169",
+      "name": "兰石重装",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 94918,
+      "breaks": 0
+    },
+    {
+      "code": "605006",
+      "name": "山东玻纤",
+      "lbc": 1,
+      "industry": "玻璃玻纤",
+      "first_seal": 95100,
+      "breaks": 0
+    },
+    {
+      "code": "605011",
+      "name": "杭州热电",
+      "lbc": 1,
+      "industry": "电力",
+      "first_seal": 95106,
+      "breaks": 0
+    },
+    {
+      "code": "600868",
+      "name": "梅雁吉祥",
+      "lbc": 2,
+      "industry": "电力",
+      "first_seal": 95327,
+      "breaks": 0
+    },
+    {
+      "code": "001332",
+      "name": "锡装股份",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 100012,
+      "breaks": 0
+    },
+    {
+      "code": "002255",
+      "name": "海陆重工",
+      "lbc": 1,
+      "industry": "其他电源",
+      "first_seal": 100130,
+      "breaks": 0
+    },
+    {
+      "code": "600371",
+      "name": "万向德农",
+      "lbc": 1,
+      "industry": "种植业",
+      "first_seal": 100222,
+      "breaks": 0
+    },
+    {
+      "code": "003036",
+      "name": "泰坦股份",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 100927,
+      "breaks": 0
+    },
+    {
+      "code": "002579",
+      "name": "中京电子",
+      "lbc": 1,
+      "industry": "元件",
+      "first_seal": 100933,
+      "breaks": 0
+    },
+    {
+      "code": "600234",
+      "name": "科新发展",
+      "lbc": 1,
+      "industry": "装修装饰",
+      "first_seal": 101406,
+      "breaks": 0
+    },
+    {
+      "code": "603261",
+      "name": "立航科技",
+      "lbc": 1,
+      "industry": "航空装备",
+      "first_seal": 101407,
+      "breaks": 0
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 101530,
+      "breaks": 5
+    },
+    {
+      "code": "603256",
+      "name": "宏和科技",
+      "lbc": 1,
+      "industry": "电子化学",
+      "first_seal": 101812,
+      "breaks": 0
+    },
+    {
+      "code": "002491",
+      "name": "通鼎互联",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 101924,
+      "breaks": 0
+    },
+    {
+      "code": "603115",
+      "name": "海星股份",
+      "lbc": 1,
+      "industry": "电子化学",
+      "first_seal": 102133,
+      "breaks": 1
+    },
+    {
+      "code": "600105",
+      "name": "永鼎股份",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 103051,
+      "breaks": 6
+    },
+    {
+      "code": "688635",
+      "name": "长进光子",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 103100,
+      "breaks": 1
+    },
+    {
+      "code": "002633",
+      "name": "申科股份",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 105836,
+      "breaks": 0
+    },
+    {
+      "code": "603826",
+      "name": "坤彩科技",
+      "lbc": 1,
+      "industry": "非金属材",
+      "first_seal": 112551,
+      "breaks": 0
+    },
+    {
+      "code": "003016",
+      "name": "欣贺股份",
+      "lbc": 1,
+      "industry": "服装家纺",
+      "first_seal": 130003,
+      "breaks": 0
+    },
+    {
+      "code": "002785",
+      "name": "万里石",
+      "lbc": 1,
+      "industry": "装修建材",
+      "first_seal": 130939,
+      "breaks": 0
+    },
+    {
+      "code": "002235",
+      "name": "安妮股份",
+      "lbc": 2,
+      "industry": "造纸",
+      "first_seal": 131357,
+      "breaks": 0
+    },
+    {
+      "code": "002487",
+      "name": "大金重工",
+      "lbc": 1,
+      "industry": "风电设备",
+      "first_seal": 131624,
+      "breaks": 1
+    },
+    {
+      "code": "603969",
+      "name": "银龙股份",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 131821,
+      "breaks": 0
+    },
+    {
+      "code": "002474",
+      "name": "榕基软件",
+      "lbc": 2,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 141242,
+      "breaks": 0
+    },
+    {
+      "code": "603976",
+      "name": "正川股份",
+      "lbc": 1,
+      "industry": "医疗器械",
+      "first_seal": 142615,
+      "breaks": 0
+    },
+    {
+      "code": "301190",
+      "name": "善水科技",
+      "lbc": 1,
+      "industry": "化学原料",
+      "first_seal": 144809,
+      "breaks": 0
+    }
+  ],
+  "limit_down_pool": {
+    "total": 46,
+    "codes": [
+      "001399",
+      "600606",
+      "603955",
+      "002821",
+      "603109",
+      "002605",
+      "605108",
+      "605378",
+      "603221",
+      "001326",
+      "000029",
+      "002689",
+      "000893",
+      "000802",
+      "603370",
+      "605208",
+      "603578",
+      "002005",
+      "000796",
+      "920974",
+      "600533",
+      "002119",
+      "600376",
+      "002696",
+      "002295",
+      "000985",
+      "600467",
+      "000153",
+      "002197",
+      "603458",
+      "001278",
+      "000926",
+      "000678",
+      "605255",
+      "002269",
+      "002969",
+      "002889",
+      "002221",
+      "002467",
+      "002681",
+      "002086",
+      "002146",
+      "002242",
+      "002642",
+      "600567",
+      "002607"
+    ]
+  },
+  "market_daily": {
+    "yizi_codes": [
+      "sh.600135",
+      "sh.600491",
+      "sz.000610",
+      "sz.002431"
+    ],
+    "yizi_non_st": [
+      "sh.600135"
+    ],
+    "down_20cm_limit": 0,
+    "down_10pct_like": 57,
+    "down_10_to_20": 5,
+    "down_10cm_limit": 46,
+    "st_limit_down": 23,
+    "universe": 5215
+  },
+  "ladder_text": "5+1+0+0+0+0+1",
+  "down_text": "-0+57+5",
+  "margin": {
+    "date": "2026-12-28",
+    "net_buy_yi": -45.11,
+    "balance_yi": 21600.07
+  },
+  "if_positions": {
+    "contract": "IF2701",
+    "long": 11307,
+    "long_chg": -999,
+    "short": 8562,
+    "short_chg": -982,
+    "total_long": null,
+    "all": {
+      "IF2701": {
+        "long": 11307,
+        "long_chg": -999,
+        "short": 8562,
+        "short_chg": -982,
+        "total_long": null
+      },
+      "IF2703": {
+        "long": 17351,
+        "long_chg": 269,
+        "short": 27854,
+        "short_chg": -794,
+        "total_long": null
+      },
+      "IF2706": {
+        "long": 5668,
+        "long_chg": 83,
+        "short": 16895,
+        "short_chg": 137,
+        "total_long": null
+      }
+    }
+  }
+}

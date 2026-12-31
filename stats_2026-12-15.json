@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-15",
+  "errors": {},
+  "notes": [],
+  "prev_trading_day": "2026-12-14",
+  "sh_index": {
+    "close": 3627.56,
+    "pct": -0.14,
+    "amount_yi": 6495.06
+  },
+  "sh_main_flow": {
+    "date": "2026-12-15",
+    "net_yi": -87.36,
+    "pct": -1.35
+  },
+  "market_main_flow": {
+    "date": "2026-12-15",
+    "net_yi": -183.09,
+    "abs_int": 183,
+    "direction": "流出"
+  },
+  "gc007": {
+    "amount_yi": 1195.77,
+    "amount_yi_int": 1196
+  },
+  "pboc": {
+    "announcements": [
+      {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121508492533413/index.html",
+        "text": ""
+      }
+    ],
+    "overnight": null,
+    "d7": null,
+    "d14": null,
+    "outright": null
+  },
+  "limit_up": {
+    "total": 40,
+    "cm30": 0,
+    "cm20": 3,
+    "cm10": 37,
+    "text": "0-3-37"
+  },
+  "ladder_counts": {
+    "2": 5,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "hot_industries": [
+    {
+      "industry": "半导体",
+      "count": 5
+    },
+    {
+      "industry": "房地产开",
+      "count": 3
+    },
+    {
+      "industry": "汽车零部",
+      "count": 3
+    },
+    {
+      "industry": "电机",
+      "count": 3
+    }
+  ],
+  "zt_list": [
+    {
+      "code": "600719",
+      "name": "大连热电",
+      "lbc": 3,
+      "industry": "电力",
+      "first_seal": 92502,
+      "breaks": 0
+    },
+    {
+      "code": "001259",
+      "name": "利仁科技",
+      "lbc": 2,
+      "industry": "小家电",
+      "first_seal": 93000,
+      "breaks": 0
+    },
+    {
+      "code": "600376",
+      "name": "首开股份",
+      "lbc": 2,
+      "industry": "房地产开",
+      "first_seal": 93007,
+      "breaks": 0
+    },
+    {
+      "code": "000572",
+      "name": "海马汽车",
+      "lbc": 2,
+      "industry": "乘用车",
+      "first_seal": 93009,
+      "breaks": 1
+    },
+    {
+      "code": "600712",
+      "name": "南宁百货",
+      "lbc": 1,
+      "industry": "一般零售",
+      "first_seal": 93102,
+      "breaks": 1
+    },
+    {
+      "code": "600877",
+      "name": "电科芯片",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 93127,
+      "breaks": 0
+    },
+    {
+      "code": "600375",
+      "name": "汉马科技",
+      "lbc": 1,
+      "industry": "商用车",
+      "first_seal": 93130,
+      "breaks": 1
+    },
+    {
+      "code": "603400",
+      "name": "华之杰",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 94210,
+      "breaks": 2
+    },
+    {
+      "code": "603119",
+      "name": "浙江荣泰",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 94232,
+      "breaks": 0
+    },
+    {
+      "code": "300278",
+      "name": "华昌达",
+      "lbc": 1,
+      "industry": "自动化设",
+      "first_seal": 94351,
+      "breaks": 2
+    },
+    {
+      "code": "002480",
+      "name": "新筑股份",
+      "lbc": 1,
+      "industry": "电力",
+      "first_seal": 94442,
+      "breaks": 8
+    },
+    {
+      "code": "003021",
+      "name": "兆威机电",
+      "lbc": 1,
+      "industry": "电机Ⅱ",
+      "first_seal": 94448,
+      "breaks": 0
+    },
+    {
+      "code": "002031",
+      "name": "巨轮智能",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 94554,
+      "breaks": 1
+    },
+    {
+      "code": "603637",
+      "name": "镇海股份",
+      "lbc": 1,
+      "industry": "专业工程",
+      "first_seal": 95022,
+      "breaks": 0
+    },
+    {
+      "code": "002058",
+      "name": "紫竹高科",
+      "lbc": 1,
+      "industry": "电池",
+      "first_seal": 95445,
+      "breaks": 0
+    },
+    {
+      "code": "600403",
+      "name": "大有能源",
+      "lbc": 1,
+      "industry": "煤炭开采",
+      "first_seal": 95502,
+      "breaks": 1
+    },
+    {
+      "code": "002674",
+      "name": "兴业科技",
+      "lbc": 1,
+      "industry": "纺织制造",
+      "first_seal": 95724,
+      "breaks": 0
+    },
+    {
+      "code": "600903",
+      "name": "贵州燃气",
+      "lbc": 1,
+      "industry": "燃气Ⅱ",
+      "first_seal": 95851,
+      "breaks": 0
+    },
+    {
+      "code": "600854",
+      "name": "春兰股份",
+      "lbc": 1,
+      "industry": "白色家电",
+      "first_seal": 100033,
+      "breaks": 1
+    },
+    {
+      "code": "301513",
+      "name": "尚水智能",
+      "lbc": 1,
+      "industry": "电池",
+      "first_seal": 100051,
+      "breaks": 1
+    },
+    {
+      "code": "603200",
+      "name": "上海洗霸",
+      "lbc": 1,
+      "industry": "环境治理",
+      "first_seal": 100558,
+      "breaks": 1
+    },
+    {
+      "code": "000593",
+      "name": "德龙汇能",
+      "lbc": 1,
+      "industry": "燃气Ⅱ",
+      "first_seal": 100642,
+      "breaks": 1
+    },
+    {
+      "code": "603203",
+      "name": "快克智能",
+      "lbc": 1,
+      "industry": "自动化设",
+      "first_seal": 100806,
+      "breaks": 1
+    },
+    {
+      "code": "600171",
+      "name": "上海贝岭",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 100905,
+      "breaks": 0
+    },
+    {
+      "code": "001212",
+      "name": "中旗新材",
+      "lbc": 2,
+      "industry": "装修建材",
+      "first_seal": 101206,
+      "breaks": 3
+    },
+    {
+      "code": "600658",
+      "name": "电子城",
+      "lbc": 1,
+      "industry": "房地产开",
+      "first_seal": 101732,
+      "breaks": 3
+    },
+    {
+      "code": "000559",
+      "name": "万向钱潮",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 102554,
+      "breaks": 0
+    },
+    {
+      "code": "002077",
+      "name": "大港股份",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 102727,
+      "breaks": 0
+    },
+    {
+      "code": "603135",
+      "name": "中重科技",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 103400,
+      "breaks": 2
+    },
+    {
+      "code": "605488",
+      "name": "福莱新材",
+      "lbc": 1,
+      "industry": "塑料",
+      "first_seal": 103945,
+      "breaks": 2
+    },
+    {
+      "code": "603926",
+      "name": "铁流股份",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 104706,
+      "breaks": 1
+    },
+    {
+      "code": "002576",
+      "name": "通达动力",
+      "lbc": 1,
+      "industry": "电机Ⅱ",
+      "first_seal": 104839,
+      "breaks": 2
+    },
+    {
+      "code": "002364",
+      "name": "中恒电气",
+      "lbc": 2,
+      "industry": "其他电源",
+      "first_seal": 111924,
+      "breaks": 0
+    },
+    {
+      "code": "002133",
+      "name": "广宇集团",
+      "lbc": 1,
+      "industry": "房地产开",
+      "first_seal": 130027,
+      "breaks": 0
+    },
+    {
+      "code": "301502",
+      "name": "华阳智能",
+      "lbc": 1,
+      "industry": "电机Ⅱ",
+      "first_seal": 130612,
+      "breaks": 0
+    },
+    {
+      "code": "601127",
+      "name": "赛力斯",
+      "lbc": 1,
+      "industry": "乘用车",
+      "first_seal": 130924,
+      "breaks": 1
+    },
+    {
+      "code": "605555",
+      "name": "德昌股份",
+      "lbc": 1,
+      "industry": "小家电",
+      "first_seal": 131258,
+      "breaks": 0
+    },
+    {
+      "code": "603316",
+      "name": "诚邦股份",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 134540,
+      "breaks": 0
+    },
+    {
+      "code": "000890",
+      "name": "法尔胜",
+      "lbc": 1,
+      "industry": "环保设备",
+      "first_seal": 134615,
+      "breaks": 0
+    },
+    {
+      "code": "600641",
+      "name": "先导基电",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 135353,
+      "breaks": 3
+    }
+  ],
+  "limit_down_pool": {
+    "total": 31,
+    "codes": [
+      "003040",
+      "001201",
+      "001230",
+      "000926",
+      "003005",
+      "600505",
+      "002104",
+      "002696",
+      "002146",
+      "605577",
+      "600198",
+      "000530",
+      "002724",
+      "000409",
+      "600571",
+      "003029",
+      "605179",
+      "000978",
+      "002771",
+      "603232",
+      "000525",
+      "002123",
+      "002017",
+      "000521",
+      "600156",
+      "002197",
+      "601579",
+      "002642",
+      "000656",
+      "002685",
+      "000158"
+    ]
+  },
+  "market_daily": {
+    "yizi_codes": [
+      "sh.600719"
+    ],
+    "yizi_non_st": [
+      "sh.600719"
+    ],
+    "down_20cm_limit": 2,
+    "down_10pct_like": 60,
+    "down_10_to_20": 13,
+    "down_10cm_limit": 31,
+    "st_limit_down": 17,
+    "universe": 5219
+  },
+  "ladder_text": "5+1+0+0+0+0+1",
+  "down_text": "-2+60+13",
+  "margin": {
+    "date": "2026-12-15",
+    "net_buy_yi": -0.59,
+    "balance_yi": 22012.64
+  },
+  "if_positions": {
+    "contract": "IF2612",
+    "long": 15193,
+    "long_chg": -1266,
+    "short": 15884,
+    "short_chg": -3091,
+    "total_long": null,
+    "all": {
+      "IF2612": {
+        "long": 15193,
+        "long_chg": -1266,
+        "short": 15884,
+        "short_chg": -3091,
+        "total_long": null
+      },
+      "IF2701": {
+        "long": 5436,
+        "long_chg": 298,
+        "short": 4909,
+        "short_chg": 1032,
+        "total_long": null
+      },
+      "IF2703": {
+        "long": 11784,
+        "long_chg": 44,
+        "short": 22738,
+        "short_chg": 96,
+        "total_long": null
+      },
+      "IF2706": {
+        "long": 5052,
+        "long_chg": 170,
+        "short": 12664,
+        "short_chg": 1538,
+        "total_long": null
+      }
+    }
+  }
+}
