@@ -25,7 +25,14 @@ A股每日盘后大盘统计 —— 按用户复盘表口径抓取公开数据�
  9 IF 中信期货多/空持仓及增减 中金所 成交持仓排名 CSV, 取当月(最近未交割)合约
 """
 import argparse
+import calendar
 import csv
+import os
+import pickle
+import socket
+import struct
+import subprocess
+import zipfile
 import datetime as dt
 import html
 import io
@@ -35,6 +42,8 @@ import re
 import sys
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
 
 import requests
 
@@ -42,18 +51,60 @@ UA = {"User-Agent": "Mozilla/5.0"}
 SESSION = requests.Session()
 SESSION.headers.update(UA)
 
+FAST_TIMEOUT = (3, 6)
+_DOWN = {}
+_CACHE = {}
+_SOURCES = {}
+_FALLBACK_NOTES = []
+TENCENT_KLINE_HOSTS = (
+    "https://web.ifzq.gtimg.cn",
+    "https://proxy.finance.qq.com/ifzqgtimg",
+    "https://ifzq.gtimg.cn",
+)
 
-def get(url, *, params=None, tries=6, timeout=25):
+
+def _log_fallback(label, error):
+    msg = f"{label}: {type(error).__name__}: {error}"
+    if msg not in _FALLBACK_NOTES:
+        _FALLBACK_NOTES.append(msg)
+    print("[fallback] " + msg, file=sys.stderr, flush=True)
+
+
+def get(url, *, params=None, tries=2, timeout=FAST_TIMEOUT, headers=None):
+    parsed = urlsplit(url)
+    # push2his 的日K与资金流共用同一服务；同一进程内避免重复等待已失效的服务。
+    key = parsed.hostname if parsed.hostname == "push2his.eastmoney.com" else (
+        parsed.scheme + "://" + parsed.netloc + parsed.path)
+    if parsed.hostname == "push2his.eastmoney.com" and key in _DOWN:
+        raise RuntimeError(f"跳过本次已失效的主源 {key}: {_DOWN[key]}")
+    if isinstance(timeout, (int, float)):
+        timeout = (min(3, timeout), min(8, timeout))
+    tries = max(1, min(tries, 3))
     last = None
     for i in range(tries):
+        retry = True
         try:
-            r = SESSION.get(url, params=params, timeout=timeout)
+            kw = dict(params=params, timeout=timeout)
+            if headers:
+                kw["headers"] = headers
+            r = SESSION.get(url, **kw)
             if r.status_code == 200:
                 return r
             last = RuntimeError(f"HTTP {r.status_code} for {url}")
+            if r.status_code in (400, 401, 403, 404, 410, 429):
+                retry = False
         except Exception as e:  # noqa
             last = e
-        time.sleep(min(3 + 3 * i, 12))
+            if isinstance(e, requests.exceptions.Timeout):
+                if parsed.hostname == "push2his.eastmoney.com":
+                    _DOWN[key] = type(e).__name__
+                    retry = False
+        if not retry:
+            break
+        if i + 1 < tries:
+            time.sleep(0.5)
+    if parsed.hostname == "push2his.eastmoney.com":
+        _DOWN[key] = str(last)
     raise last
 
 
@@ -61,8 +112,27 @@ def d8(date_iso):
     return date_iso.replace("-", "")
 
 
+def _iso(value):
+    s = d8(value)
+    return dt.datetime.strptime(s, "%Y%m%d").date().isoformat()
+
+
+def _finite(value):
+    x = float(value)
+    if not math.isfinite(x):
+        raise ValueError(f"非有限数值: {value}")
+    return x
+
+
+def _signed_pct(close, prev):
+    if not prev:
+        return None
+    raw = (close / prev - 1) * 100
+    return round2(raw) if close >= prev else -round2(-raw)
+
+
 # ---------------------------------------------------------------- 指数日K
-def em_kline(secid, beg, end):
+def _parse_em_kline(secid, beg, end):
     url = "http://push2his.eastmoney.com/api/qt/stock/kline/get"
     params = dict(secid=secid, fields1="f1,f2,f3,f4,f5,f6",
                   fields2="f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
@@ -75,6 +145,193 @@ def em_kline(secid, beg, end):
                          volume=float(p[5]), amount=float(p[6]),
                          pct=float(p[8]) if len(p) > 8 else None)
     return out
+
+
+def _parse_tencent_quote(content):
+    out = {}
+    for line in content.decode("gbk").splitlines():
+        if '="' in line:
+            k, v = line.split('="', 1)
+            out[k.removeprefix("v_")] = v.rsplit('"', 1)[0].split("~")
+    return out
+
+
+def _tencent_kline_host(host, sym, beg, end):
+    out = {}
+    cursor = end
+    quote = None
+    for page in range(20):
+        # 最近数据沿用已核对的请求；历史日期明确指定结束日。
+        end_param = "" if page == 0 and end >= dt.date.today().isoformat() else end if page == 0 else cursor
+        param = f"{sym},day,,{end_param},320,"
+        r = get(host + "/appstock/app/newfqkline/get", params={"param": param},
+                tries=1, headers={"Referer": "https://gu.qq.com/"})
+        node = (r.json().get("data") or {}).get(sym) or {}
+        rows = node.get("day") or []
+        if not rows:
+            raise RuntimeError(f"腾讯 {sym} 日K为空")
+        prev = None
+        added = {}
+        for x in rows:
+            day = _iso(x[0])
+            o, c, h, l = [_finite(v) for v in x[1:5]]
+            v = _finite(x[5])
+            amount = v * 1000 if sym == "sh204007" else _finite(x[8]) * 10000
+            added[day] = dict(open=o, close=c, high=h, low=l, volume=v, amount=amount,
+                              pct=_signed_pct(c, prev))
+            prev = c
+        # 分页交界处，上一页最早一根需要用更早一页的收盘价计算涨跌幅。
+        if out:
+            first_existing = min(out)
+            earlier = [d for d in added if d < first_existing]
+            if earlier:
+                out[first_existing]["pct"] = _signed_pct(out[first_existing]["close"],
+                                                        added[max(earlier)]["close"])
+        for day, bar in added.items():
+            out.setdefault(day, bar)
+        if page == 0:
+            quote = (node.get("qt") or {}).get(sym)
+
+        # 第一页若没有覆盖结束日，不代表错误（可能是休市日）。
+        first = min(added)
+        if first < beg or len(rows) < 300:
+            break
+        next_cursor = (dt.date.fromisoformat(first) - dt.timedelta(days=1)).isoformat()
+        if page > 0 and next_cursor >= cursor:
+            raise RuntimeError("腾讯日K分页没有前进")
+        cursor = next_cursor
+    else:
+        raise RuntimeError("腾讯日K分页次数过多")
+
+    selected = {d: dict(v) for d, v in sorted(out.items()) if beg <= d <= end}
+    if not selected:
+        raise RuntimeError(f"腾讯 {sym} 在 {beg} 至 {end} 无日K")
+
+    latest = max(d for d in out if d <= end) if any(d <= end for d in out) else None
+    if latest in selected:
+        qday = ""
+        try:
+            qday = _iso(quote[30][:8]) if quote else ""
+        except Exception:
+            pass
+        if not qday:
+            try:
+                qr = get("https://qt.gtimg.cn/q=" + sym, tries=1)
+                quote = _parse_tencent_quote(qr.content).get(sym)
+                qday = _iso(quote[30][:8]) if quote else ""
+            except Exception:
+                quote = None
+                qday = ""
+        if qday == latest:
+            cur = selected[latest]
+            if len(quote) <= 35:
+                raise RuntimeError(f"腾讯 {sym} 收盘行情字段缺失")
+            if quote[30][8:12] < "1500" and latest == dt.date.today().isoformat():
+                # 收盘前的调用仍保留日K；build 会拒绝未收盘的备用数据。
+                cur["_intraday"] = True
+            elif [cur["open"], cur["close"], cur["high"], cur["low"]] != [
+                    float(quote[5]), float(quote[3]), float(quote[33]), float(quote[34])]:
+                raise RuntimeError(f"腾讯 {sym} {latest} 日K与行情快照不一致")
+            else:
+                exact = _finite(quote[35].split("/")[2])
+                if abs(exact - cur["amount"]) >= 1000:
+                    raise RuntimeError(f"腾讯 {sym} {latest} 成交额不一致")
+                cur["amount"] = exact
+                cur["pct"] = _finite(quote[32])
+    return selected
+
+
+def tencent_kline(secid, beg, end, require_end=False):
+    sym = {"1.000001": "sh000001", "1.204007": "sh204007"}.get(secid)
+    if not sym:
+        raise ValueError(f"没有配置腾讯日K备用源: {secid}")
+    beg, end = _iso(beg), _iso(end)
+    key = ("tx_kline", secid, beg, end)
+    if key in _CACHE:
+        out, source = _CACHE[key]
+        if not require_end or end in out:
+            return {d: dict(v) for d, v in out.items()}, source
+
+    # 复用本次进程中范围更大的腾讯日K，避免重复请求。
+    for ck, cv in _CACHE.items():
+        if isinstance(ck, tuple) and len(ck) == 4 and ck[0] == "tx_kline" and ck[1] == secid:
+            if ck[2] <= beg and ck[3] >= end:
+                out = {d: dict(v) for d, v in cv[0].items() if beg <= d <= end}
+                if out and (not require_end or end in out):
+                    return out, cv[1]
+
+    errors = []
+    for host in TENCENT_KLINE_HOSTS:
+        try:
+            out = _tencent_kline_host(host, sym, beg, end)
+            if require_end and end not in out:
+                raise RuntimeError(f"腾讯 {sym} 缺少 {end} 日K")
+            source = f"腾讯 newfqkline/get ({urlsplit(host).hostname}) 与 qt.gtimg.cn/行情快照"
+            _CACHE[key] = (out, source)
+            return {d: dict(v) for d, v in out.items()}, source
+        except Exception as e:
+            errors.append(f"{host}: {e}")
+            _log_fallback(f"腾讯 {sym} {urlsplit(host).hostname}", e)
+    raise RuntimeError("腾讯日K全部入口失败: " + " | ".join(errors))
+
+
+def _check_kline(out, end, require_end):
+    if not out:
+        raise RuntimeError("日K返回为空")
+    if require_end:
+        if end not in out:
+            raise RuntimeError(f"日K缺少 {end}")
+        bar = out[end]
+        for c in ("open", "close", "high", "low", "amount"):
+            _finite(bar[c])
+        if bar["pct"] is not None:
+            _finite(bar["pct"])
+        if bar.get("_intraday"):
+            raise RuntimeError(f"{end} 尚未收盘")
+
+
+def _kline(secid, beg, end, require_end=False):
+    beg, end = _iso(beg), _iso(end)
+    field = "gc007" if secid == "1.204007" else "sh_index"
+    try:
+        out = _parse_em_kline(secid, beg, end)
+        _check_kline(out, end, require_end)
+        source = "东方财富 push2his 日K"
+    except Exception as primary_error:
+        if secid not in ("1.000001", "1.204007"):
+            raise
+        _log_fallback(f"{field} 主源失败，切换腾讯", primary_error)
+        out, source = tencent_kline(secid, beg, end, require_end=require_end)
+        _check_kline(out, end, require_end)
+    _SOURCES[field] = source
+    return out
+
+
+def em_kline(secid, beg, end):
+    return _kline(secid, beg, end, require_end=(d8(beg) == d8(end)))
+
+
+def szse_is_trading_day(date_iso):
+    date_iso = _iso(date_iso)
+    month = date_iso[:7]
+    key = ("szse_calendar", month)
+    if key not in _CACHE:
+        r = get("https://www.szse.cn/api/report/exchange/onepersistenthour/monthList",
+                params={"month": month})
+        data = r.json().get("data")
+        if not isinstance(data, list) or not data:
+            raise RuntimeError(f"深交所未返回 {month} 交易日历")
+        cal = {}
+        for row in data:
+            if str(row.get("jybz")) not in ("0", "1"):
+                raise RuntimeError("深交所交易日历字段异常")
+            cal[_iso(row["jyrq"])] = str(row["jybz"]) == "1"
+        year, mon = map(int, month.split("-"))
+        expected = {f"{month}-{n:02d}" for n in range(1, calendar.monthrange(year, mon)[1] + 1)}
+        if set(cal) != expected:
+            raise RuntimeError("深交所交易日历不完整")
+        _CACHE[key] = cal
+    return _CACHE[key][date_iso]
 
 
 def compute_lwr(kl, target_iso, n=9, m1=3):
@@ -91,10 +348,10 @@ def compute_lwr(kl, target_iso, n=9, m1=3):
     return round(lwr1, 2) if lwr1 is not None else None
 
 
-def trading_days(end_iso, lookback=100):
+def trading_days(end_iso, lookback=100, require_end=False):
     end = dt.date.fromisoformat(end_iso)
     beg = end - dt.timedelta(days=lookback)
-    kl = em_kline("1.000001", beg.isoformat(), end_iso)
+    kl = _kline("1.000001", beg.isoformat(), end_iso, require_end=require_end)
     return sorted(kl), kl
 
 
@@ -114,28 +371,84 @@ def resolve_date(arg):
 
 
 # ---------------------------------------------------------------- 资金流
-def em_fflow(secid):
-    url = "http://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get"
-    params = dict(lmt=0, klt=101, secid=secid, fields1="f1,f2,f3,f7",
-                  fields2="f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64,f65")
+def _parse_flow(url, secid, params):
     data = get(url, params=params).json().get("data") or {}
+    if data.get("code") is not None and str(data["code"]) != secid.split(".")[1]:
+        raise RuntimeError(f"资金流代码不符: {data.get('code')} != {secid}")
     out = {}
-    for k in data.get("klines", []):
+    for k in data.get("klines") or []:
         p = k.split(",")
-        out[p[0]] = dict(main_net=float(p[1]), main_pct=float(p[6]))
+        out[p[0]] = dict(main_net=_finite(p[1]), main_pct=_finite(p[6]))
+    if not out:
+        raise RuntimeError(f"{secid} 资金流为空")
     return out
+
+
+def em_fflow(secid, date_iso=None):
+    primary = "http://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get"
+    backup = "https://emdatah5.eastmoney.com/dc/ZJLX/getDBHistoryData"
+    fields = dict(fields1="f1,f2,f3,f7",
+                  fields2="f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64,f65")
+    field = "sh_fund_flow" if secid == "1.000001" else "sz_fund_flow"
+    errors = []
+    for url, params, source in (
+        (primary, dict(lmt=0, klt=101, secid=secid, **fields), "东方财富 push2his 资金流日K"),
+        (backup, dict(secid=secid, **fields), "东方财富移动数据中心 emdatah5.eastmoney.com/dc/ZJLX/getDBHistoryData"),
+    ):
+        try:
+            out = _parse_flow(url, secid, params)
+            if date_iso and date_iso not in out:
+                raise RuntimeError(f"{secid} 缺少 {date_iso} 资金流")
+            _SOURCES[field] = source
+            return out
+        except Exception as e:
+            errors.append(str(e))
+            _log_fallback(f"{field} {urlsplit(url).hostname}", e)
+    raise RuntimeError("资金流获取失败: " + " | ".join(errors))
 
 
 # ---------------------------------------------------------------- 涨停/跌停池
 def em_pool(kind, date_iso):
     ep = {"zt": "getTopicZTPool", "dt": "getTopicDTPool"}[kind]
-    url = f"https://push2ex.eastmoney.com/{ep}"
     params = dict(ut="7eea3edcaed734bea9cbfc24409ed989", dpt="wz.ztzt", Pageindex=0,
                   pagesize=10000, sort="fbt:asc" if kind == "zt" else "fund:asc", date=d8(date_iso))
-    data = get(url, params=params).json().get("data")
-    if not data:
+    field = "limit_up_pool" if kind == "zt" else "limit_down_pool"
+    errors = []
+    empty_source = None
+    for scheme in ("https", "http"):
+        url = f"{scheme}://push2ex.eastmoney.com/{ep}"
+        try:
+            payload = get(url, params=params).json()
+            data = payload.get("data")
+            if not data:
+                empty_source = url
+                continue
+            pool = data.get("pool")
+            if pool is None and data.get("tc") == 0:
+                pool = []
+            if not isinstance(pool, list):
+                raise RuntimeError("涨跌停池字段异常")
+            if data.get("tc") is not None and int(data["tc"]) != len(pool):
+                raise RuntimeError(f"涨跌停池不完整: {len(pool)}/{data['tc']}")
+            if data.get("qdate") is not None and str(data["qdate"]) != d8(date_iso):
+                raise RuntimeError(f"涨跌停池日期不符: {data['qdate']} != {d8(date_iso)}")
+            if kind == "zt" and not pool:
+                empty_source = url
+                continue
+            for x in pool:
+                if kind == "zt":
+                    _ = (x["c"], x["n"])
+                else:
+                    _ = x["c"]
+            _SOURCES[field] = f"东方财富涨跌停池 {scheme}://push2ex.eastmoney.com/{ep}"
+            return pool
+        except Exception as e:
+            errors.append(str(e))
+            _log_fallback(f"{field} {scheme}", e)
+    if empty_source and not errors:
+        _SOURCES[field] = "东方财富涨跌停池（返回为空） " + empty_source
         return []
-    return data.get("pool") or []
+    raise RuntimeError("涨跌停池获取失败: " + " | ".join(errors))
 
 
 def board_of(code):
@@ -148,9 +461,31 @@ def board_of(code):
 
 
 # ---------------------------------------------------------------- 全市场日线 (baostock)
-def bs_daily(dates):
+def _baostock_fetch(dates):
     import baostock as bs
     import pandas as pd
+    from baostock.util.socketutil import SocketUtil
+    from baostock.common import context
+
+    original_connect = SocketUtil.connect
+
+    def timed_connect(self, api_key):
+        original = socket.socket.connect
+
+        def connect(sock, address):
+            sock.settimeout(6)
+            return original(sock, address)
+
+        socket.socket.connect = connect
+        try:
+            original_connect(self, api_key)
+        finally:
+            socket.socket.connect = original
+        s = getattr(context, "default_socket", None)
+        if s is not None:
+            s.settimeout(10)
+
+    SocketUtil.connect = timed_connect
     lg = bs.login()
     if lg.error_code != "0":
         raise RuntimeError("baostock login failed: " + lg.error_msg)
@@ -161,6 +496,8 @@ def bs_daily(dates):
             rows = []
             while rs.error_code == "0" and rs.next():
                 rows.append(rs.get_row_data())
+            if rs.error_code != "0":
+                raise RuntimeError(f"baostock {d} 查询失败: {rs.error_msg}")
             if not rows:
                 raise RuntimeError(f"baostock 无 {d} 数据")
             df = pd.DataFrame(rows, columns=rs.fields)
@@ -169,6 +506,211 @@ def bs_daily(dates):
             out[d] = df
     finally:
         bs.logout()
+    return out
+
+
+def bs_daily(dates, timeout=60):
+    """在独立进程中运行 baostock，超时后终止，避免阻塞备用源。"""
+    worker = (
+        "import contextlib,json,pickle,sys\n"
+        "sys.path.insert(0,sys.argv[1])\n"
+        "result=sys.stdout.buffer\n"
+        "with contextlib.redirect_stdout(sys.stderr):\n"
+        " import sys as _s\n"
+        " try:\n"
+        "  import fetch_market_stats as f\n"
+        "  payload=('ok',f._baostock_fetch(json.loads(sys.argv[2])))\n"
+        " except Exception as e:\n"
+        "  payload=('error',repr(e))\n"
+        "result.write(pickle.dumps(payload))\n"
+        "result.flush()\n"
+    )
+    folder = os.path.dirname(os.path.abspath(__file__))
+    try:
+        p = subprocess.run([sys.executable, "-B", "-c", worker, folder, json.dumps(list(dates))],
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"baostock 超过 {timeout} 秒，已终止") from None
+    if p.stderr:
+        sys.stderr.write(p.stderr.decode("utf-8", errors="replace"))
+    if p.returncode != 0:
+        raise RuntimeError(f"baostock 子进程退出: {p.returncode}")
+    try:
+        status, payload = pickle.loads(p.stdout)
+    except Exception as e:
+        raise RuntimeError(f"baostock 子进程返回无效: {e}") from e
+    if status != "ok":
+        raise RuntimeError(payload)
+    return payload
+
+
+def _validate_market_frame(df, target):
+    if df is None or len(df) < 5000:
+        raise RuntimeError(f"{target} 全市场数据不完整: {0 if df is None else len(df)}")
+    if df["code"].duplicated().any():
+        raise RuntimeError(f"{target} 全市场数据存在重复代码")
+    traded = df[df["tradestatus"] == "1"]
+    if len(traded) < 4500:
+        raise RuntimeError(f"{target} 已交易个股数量异常: {len(traded)}")
+    if not traded["code"].str.startswith("sh.").any() or not traded["code"].str.startswith("sz.").any():
+        raise RuntimeError(f"{target} 缺少沪市或深市数据")
+    for c in ("open", "high", "low", "close", "preclose", "pctChg"):
+        vals = traded[c].astype(float)
+        if vals.isna().any() or not vals.map(math.isfinite).all():
+            raise RuntimeError(f"{target} 全市场 {c} 存在缺失值")
+
+
+def tencent_market(target):
+    import pandas as pd
+
+    # 快照只能代表最近交易日；先检查日期，历史日期直接交给盘后包。
+    index_r = get("https://qt.gtimg.cn/q=sh000001", tries=1)
+    index_q = _parse_tencent_quote(index_r.content).get("sh000001") or []
+    if len(index_q) <= 30 or not index_q[30].startswith(d8(target)) or index_q[30][8:12] < "1500":
+        raise RuntimeError(f"腾讯当前快照不是 {target} 的收盘数据")
+
+    headers = {"Referer": "https://stockapp.finance.qq.com/"}
+
+    def page(offset):
+        p = dict(_appver="11.17.0", board_code="aStock", sort_type="price", direct="down",
+                 offset=offset, count=200)
+        data = get("https://proxy.finance.qq.com/cgi/cgi-bin/rank/hs/getBoardRankList",
+                   params=p, headers=headers, timeout=(3, 12)).json().get("data")
+        if not isinstance(data, dict) or not data.get("rank_list"):
+            raise RuntimeError("腾讯全市场排行返回为空")
+        return int(data["total"]), data["rank_list"]
+
+    total, batch = page(0)
+    if total < 5000:
+        raise RuntimeError(f"腾讯全市场数量异常: {total}")
+    rank = {x["code"]: x for x in batch}
+    step = max(1, len(batch) * 4 // 5)
+    offsets = list(range(step, total, step))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for n, rows in pool.map(page, offsets):
+            if n != total:
+                raise RuntimeError("腾讯全市场排行总数发生变化")
+            rank.update({x["code"]: x for x in rows})
+    if len(rank) != total:
+        raise RuntimeError(f"腾讯全市场排行不完整: {len(rank)}/{total}")
+
+    codes = sorted(c for c in rank if c.startswith(("sh", "sz")))
+    chunks = [codes[i:i + 80] for i in range(0, len(codes), 80)]
+
+    def fetch(chunk):
+        r = get("https://qt.gtimg.cn/q=" + ",".join(chunk), timeout=(3, 12))
+        out = _parse_tencent_quote(r.content)
+        missing = [c for c in chunk if c not in out or len(out[c]) < 49]
+        if missing:
+            raise RuntimeError(f"腾讯行情缺少 {len(missing)} 只股票: {missing[:5]}")
+        return {c: out[c] for c in chunk}
+
+    quotes = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for part in pool.map(fetch, chunks):
+            quotes.update(part)
+
+    rows = []
+    for sym, v in sorted(quotes.items()):
+        def num(i):
+            try:
+                return float(v[i])
+            except (ValueError, IndexError):
+                return float("nan")
+        suspended = rank[sym].get("state") == "S"
+        traded = not suspended and num(6) > 0 and v[30].startswith(d8(target)) and num(3) > 0
+        close = num(3)
+        if not traded and (not close or close <= 0):
+            close = num(4)
+        rows.append(dict(code=sym[:2] + "." + sym[2:], name=v[1], open=num(5), close=close,
+                         high=num(33), low=num(34), preclose=num(4), pctChg=num(32),
+                         tradestatus="1" if traded else "0", isST="1" if "ST" in v[1].upper() else "0",
+                         limitup=num(47), limitdown=num(48), date=v[30]))
+    df = pd.DataFrame(rows)
+    _validate_market_frame(df, target)
+    t = df[df["tradestatus"] == "1"]
+    if not (t["date"].str[8:12] >= "1500").all():
+        raise RuntimeError("腾讯全市场行情尚未收盘")
+    bad = t[(abs((t["close"] / t["preclose"] - 1) * 100 - t["pctChg"]) > .011)]
+    if len(bad):
+        raise RuntimeError(f"腾讯行情涨跌幅不一致: {len(bad)} 只")
+    mismatch = []
+    for code, close, pct in zip(t["code"], t["close"], t["pctChg"]):
+        s = rank[code.replace(".", "")]
+        try:
+            if abs(float(s["zxj"]) - close) > .001 or abs(float(s["zdf"]) - pct) > .011:
+                mismatch.append(code)
+        except Exception:
+            mismatch.append(code)
+    if len(mismatch) > 10:
+        raise RuntimeError(f"腾讯行情与排行不一致: {len(mismatch)} 只")
+    return df
+
+
+def tdx_market(target):
+    """通达信官网盘后包；支持历史交易日，通常在收盘后数小时发布。"""
+    import pandas as pd
+    ymd = d8(target)
+    r = get(f"https://www.tdx.com.cn/products/data/data/g4day/{ymd}.zip",
+            tries=1, timeout=(3, 20))
+    archive = zipfile.ZipFile(io.BytesIO(r.content))
+    rows = []
+    for market in ("sh", "sz"):
+        cod = archive.read(f"{market}{ymd[2:]}.cod")
+        md1 = archive.read(f"{market}{ymd[2:]}.md1")
+        if not cod or len(cod) % 150 or len(md1) % 512 or len(cod) // 150 != len(md1) // 512:
+            raise RuntimeError("通达信盘后包结构异常")
+        for offset in range(0, len(cod), 150):
+            rec = cod[offset:offset + 150]
+            c = rec[:6].decode("ascii", errors="replace")
+            ok = ((market == "sh" and re.fullmatch(r"(?:60[0135]|68[89])[0-9]{3}", c)) or
+                  (market == "sz" and re.fullmatch(r"(?:00[0-3]|30[0-2])[0-9]{3}", c)))
+            if not ok:
+                continue
+            seq = struct.unpack("<H", rec[32:34])[0]
+            block = md1[seq * 512:(seq + 1) * 512]
+            if len(block) != 512:
+                raise RuntimeError("通达信盘后包行情块越界")
+            prev = round(struct.unpack("<d", block[4:12])[0], 4)
+            o, h, l, cl = [round(x, 4) for x in struct.unpack("<4d", block[12:44])]
+            volume = struct.unpack("<Q", block[56:64])[0]
+            name = rec[40:72].partition(bytes([0]))[0].decode("gbk", errors="replace").strip()
+            traded = cl > 0 and volume > 0
+            if traded and (not all(math.isfinite(x) for x in (prev, o, h, l, cl)) or prev <= 0):
+                raise RuntimeError(f"通达信 {market}{c} 价格异常")
+            pct = _signed_pct(cl, prev) if traded else float("nan")
+            rows.append(dict(code=market + "." + c, name=name, open=o, high=h, low=l,
+                             close=cl, preclose=prev, pctChg=pct,
+                             tradestatus="1" if traded else "0",
+                             isST="1" if "ST" in name.upper() else "0"))
+    df = pd.DataFrame(rows)
+    _validate_market_frame(df, target)
+    return df
+
+
+def market_daily(dates):
+    # 保留 baostock 优先；失败后使用已核对的腾讯快照，再尝试通达信盘后包。
+    try:
+        frames = bs_daily(dates)
+        for d in dates:
+            _validate_market_frame(frames.get(d), d)
+        _SOURCES["market_daily"] = "baostock 全市场日线"
+        return frames
+    except Exception as e:
+        _log_fallback("全市场 baostock 失败，切换腾讯", e)
+    out = {}
+    sources = []
+    for d in dates:
+        try:
+            out[d] = tencent_market(d)
+            source = "腾讯全市场收盘快照；腾讯行情快照与腾讯排行交叉核对"
+        except Exception as e:
+            _log_fallback(f"全市场腾讯 {d} 失败，切换通达信", e)
+            out[d] = tdx_market(d)
+            source = "通达信官网每日盘后包"
+        if source not in sources:
+            sources.append(source)
+    _SOURCES["market_daily"] = "; ".join(sources)
     return out
 
 
@@ -222,7 +764,7 @@ def pboc_ops(date_iso):
     for i in range(1, 4):
         url = f"{base}/index.html" if i == 1 else f"{base}/17081-{i}.html"
         try:
-            s = get(url, timeout=25).text
+            s = get(url, tries=1, timeout=FAST_TIMEOUT).text
         except Exception:
             break
         links += re.findall(r'href="(/zhengcehuobisi/125207/125213/125431/125475/(20\d{6})\d*/index\.html)"', s)
@@ -231,7 +773,7 @@ def pboc_ops(date_iso):
     hits = [u for u, d in dict.fromkeys(links) if d == d8(date_iso)]
     res = []
     for u in hits:
-        rr = get("https://www.pbc.gov.cn" + u)
+        rr = get("https://www.pbc.gov.cn" + u, tries=1)
         rr.encoding = "utf-8"
         s = rr.text
         s = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", s)
@@ -257,35 +799,62 @@ def pboc_ops(date_iso):
 
 # ---------------------------------------------------------------- 融资
 def margin_history():
-    url = "https://datacenter-web.eastmoney.com/api/data/v1/get"
     params = dict(reportName="RPTA_RZRQ_LSHJ", columns="ALL", pageSize=30,
                   sortColumns="DIM_DATE", sortTypes=-1, source="WEB", client="WEB")
-    data = get(url, params=params).json()["result"]["data"]
-    return {r["DIM_DATE"][:10]: r for r in data}
+    urls = (
+        "https://datacenter-web.eastmoney.com/api/data/v1/get",
+        "https://datacenter.eastmoney.com/api/data/v1/get",
+        "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+    )
+    errors = []
+    for url in urls:
+        try:
+            data = get(url, params=params).json()["result"]["data"]
+            if not data:
+                raise RuntimeError("融资数据为空")
+            out = {}
+            for r in data:
+                day = _iso(r["DIM_DATE"][:10])
+                _ = r["RZJME"]
+                out[day] = r
+            _SOURCES["margin"] = "东方财富融资融券 RPTA_RZRQ_LSHJ " + url
+            return out
+        except Exception as e:
+            errors.append(str(e))
+            _log_fallback("融资 " + urlsplit(url).hostname, e)
+    raise RuntimeError("融资数据获取失败: " + " | ".join(errors))
 
 
 # ---------------------------------------------------------------- 中金所
 def cffex_if(date_iso):
     d = d8(date_iso)
     path = f"/sj/ccpm/{d[:6]}/{d[6:]}/IF_1.csv"
-    txt = None
     err = None
     for scheme in ("http", "https"):
         try:
-            r = get(f"{scheme}://www.cffex.com.cn{path}", tries=2)
+            url = f"{scheme}://www.cffex.com.cn{path}"
+            r = get(url, tries=2)
             txt = r.content.decode("gbk", errors="ignore")
-            break
+            rows = list(csv.reader(io.StringIO(txt)))
+            contracts = {}
+            for row in rows:
+                if len(row) < 12 or not row[1].startswith("IF"):
+                    continue
+                if d8(row[0].strip()) != d:
+                    raise RuntimeError(f"中金所数据日期不符: {row[0].strip()} != {d}")
+                contracts.setdefault(row[1].strip(), []).append(row)
+            if not contracts:
+                raise RuntimeError(f"中金所 {date_iso} 无有效 IF 持仓数据")
+            pos = citic_positions(contracts)
+            front = pick_front_contract(pos)
+            if not front or any(pos[front].get(k) is None for k in ("long", "long_chg", "short", "short_chg")):
+                raise RuntimeError(f"中金所 {date_iso} 当月中信期货持仓不完整")
+            _SOURCES["if_positions"] = "中金所 " + url
+            return contracts
         except Exception as e:
             err = e
-    if txt is None:
-        raise err
-    rows = list(csv.reader(io.StringIO(txt)))
-    contracts = {}
-    for row in rows:
-        if len(row) < 12 or not row[1].startswith("IF"):
-            continue
-        contracts.setdefault(row[1].strip(), []).append(row)
-    return contracts
+            _log_fallback(f"中金所 {scheme}", e)
+    raise err
 
 
 def citic_positions(contracts):
@@ -321,7 +890,8 @@ def fmt_signed(n):
 
 def build(date_iso):
     res = {"date": date_iso, "errors": {}, "notes": []}
-    days, kl = trading_days(date_iso, 120)
+    _SOURCES.clear()
+    days, kl = trading_days(date_iso, 120, require_end=True)
     idx = days.index(date_iso)
     prev = days[idx - 1] if idx > 0 else None
     res["prev_trading_day"] = prev
@@ -333,8 +903,22 @@ def build(date_iso):
     res["sh_index"] = dict(close=k["close"], pct=pct, amount_yi=round(k["amount"] / 1e8, 2), lwr1=compute_lwr(kl, date_iso))
 
     try:
-        sh = em_fflow("1.000001")
-        sz = em_fflow("0.399001")
+        sh = sz = None
+        flow_errors = []
+        try:
+            sh = em_fflow("1.000001", date_iso)
+        except Exception as e:
+            flow_errors.append(repr(e))
+        try:
+            sz = em_fflow("0.399001", date_iso)
+        except Exception as e:
+            flow_errors.append(repr(e))
+        if sh is None and sz is None:
+            raise RuntimeError(" | ".join(flow_errors))
+        if flow_errors:
+            res["errors"]["fund_flow"] = " | ".join(flow_errors)
+        sh = sh or {}
+        sz = sz or {}
         res["sh_main_flow"] = dict(date=date_iso, net_yi=round(sh[date_iso]["main_net"] / 1e8, 2),
                                    pct=sh[date_iso]["main_pct"]) if date_iso in sh else None
         if date_iso in sh and date_iso in sz:
@@ -391,7 +975,7 @@ def build(date_iso):
 
     try:
         hist = [d for d in days if d <= date_iso][-1:]
-        frames = bs_daily(hist)
+        frames = market_daily(hist)
         m = analyse_market(frames, date_iso)
         res["market_daily"] = m
         yz_non_st = len(m["yizi_non_st"])
@@ -420,6 +1004,17 @@ def build(date_iso):
         res["if_positions"] = dict(contract=front, **pos.get(front, {}), all=pos)
     except Exception as e:
         res["errors"]["cffex"] = repr(e)
+    res["data_sources"] = dict(_SOURCES)
+    if "sh_index" in _SOURCES:
+        res["data_sources"]["trading_calendar"] = _SOURCES["sh_index"]
+    if "sh_index" in _SOURCES and "gc007" in _SOURCES:
+        a, b = _SOURCES["sh_index"], _SOURCES["gc007"]
+        res["data_sources"]["sh_index_and_gc007"] = a if a == b else f"上证: {a}; GC007: {b}"
+    if "sh_fund_flow" in _SOURCES and "sz_fund_flow" in _SOURCES:
+        a, b = _SOURCES["sh_fund_flow"], _SOURCES["sz_fund_flow"]
+        res["data_sources"]["fund_flow"] = a if a == b else f"上证: {a}; 深证: {b}"
+    if "pboc" in res:
+        res["data_sources"]["pboc"] = "中国人民银行官网"
     return res
 
 
