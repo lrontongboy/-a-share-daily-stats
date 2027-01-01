@@ -38,14 +38,30 @@ def backfill_pending_margins():
                 "net_buy_yi": round(row["RZJME"] / 1e8, 2),
                 "balance_yi": round(row["RZYE"] / 1e8, 2) if row.get("RZYE") is not None else None,
             }
+            if fms._SOURCES.get("margin"):
+                r.setdefault("data_sources", {})["margin"] = fms._SOURCES["margin"]
             fp.write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
             updated.append((d, r["margin"]["net_buy_yi"]))
     return updated
 
 
 def is_trading_day(date_iso):
-    days, _ = fms.trading_days(date_iso, lookback=15)
-    return date_iso in days
+    try:
+        days, _ = fms.trading_days(date_iso, lookback=15)
+    except Exception as e:
+        fms._log_fallback("交易日历主备日K失败，切换深交所日历", e)
+        return fms.szse_is_trading_day(date_iso)
+    if date_iso in days:
+        return True
+    # 区分休市日与行情延迟，避免把仍未更新行情的交易日静默跳过。
+    try:
+        official = fms.szse_is_trading_day(date_iso)
+    except Exception as e:
+        fms._log_fallback("深交所日历不可用，沿用日K交易日历", e)
+        return False
+    if official:
+        raise RuntimeError(f"{date_iso} 是深交所交易日，但主备日K均未返回该日数据，暂不更新。")
+    return False
 
 
 def main():
@@ -63,6 +79,12 @@ def main():
             print(f"{target} 不是 A 股交易日，跳过抓取。")
             return
         res = fms.build(target)
+        essential_errors = {k: v for k, v in res.get("errors", {}).items() if k != "pboc"}
+        missing = [k for k in ("sh_index", "sh_main_flow", "market_main_flow", "gc007",
+                               "limit_up", "market_daily", "ladder_text", "down_text",
+                               "margin", "if_positions") if not res.get(k)]
+        if essential_errors or missing:
+            raise RuntimeError(f"{target} 关键数据不完整，未保存或发布。错误: {essential_errors}; 缺失: {missing}")
         out_json = FOLDER / f"stats_{target}.json"
         out_json.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"Saved {out_json}")

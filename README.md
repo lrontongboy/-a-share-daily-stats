@@ -4,7 +4,7 @@
 
 这是一套 A 股每日盘后大盘统计与复盘工具。脚本会自动抓取盘后大盘与资金面数据，并在次日补录融资净买入；随后导出复盘 Excel（`A股盘后大盘统计.xlsx`）和静态网页（`web/index.html`）。网页上的「复制表格」只复制最新一期表头下一行，方便粘贴到 Excel / WPS。需要时也可以把网页发布到 Dropfly。
 
-仓库内已包含 2026-12-15 至 2026-12-30 的交易日统计结果，以及对应的 Excel 和网页。
+仓库内已包含 2026-12-15 至 2026-12-31 的交易日统计结果，以及对应的 Excel 和网页。
 
 ## 目录结构
 
@@ -51,6 +51,18 @@
 
 KDJ、机构资金、多空、R85、备注、30 分钟 / 60 分钟多空等手工栏保留在表格中，脚本不自动填写。
 
+## 主备数据源自动切换
+
+脚本优先使用上表中的主数据源。主源超时、失败或返回不完整时，会自动切换备用源，并在 JSON 的 `data_sources` 中记录实际来源。
+
+- 上证指数与 GC007 日 K：东方财富 `push2his` 失败后切换腾讯日 K，并用腾讯行情快照核对收盘数据。
+- 资金流：东方财富 `push2his` 失败后切换东方财富移动数据中心 `emdatah5.eastmoney.com`。
+- 全市场快照：优先 baostock，并在独立进程中运行，超过 60 秒即终止；失败后改用腾讯全市场收盘快照；再失败则使用通达信官网盘后包。
+- 涨停 / 跌停池：东方财富涨跌停池在 `https` 与 `http` 入口间切换。
+- 融资净买入：东方财富数据中心在 `datacenter-web`、`datacenter` 及 `securities` 入口间切换。
+- 交易日历：主备日 K 无法判断时，改用深交所月度交易日历。若深交所确认是交易日但行情尚未返回，`daily_update.py` 不会把该日当作休市跳过。
+- 保存与发布：`daily_update.py` 在关键字段缺失，或出现除央行公告外的抓取错误时，中止保存 JSON、重建 Excel / 网页以及发布。
+
 ## 使用方法
 
 建议使用 Python 3.10 及以上版本。在项目根目录执行：
@@ -65,8 +77,8 @@ pip install -r requirements.txt
 
 ```bash
 python fetch_market_stats.py
-python fetch_market_stats.py --date 2026-12-30
-python fetch_market_stats.py --date 2026-12-30 --save stats_2026-12-30.json
+python fetch_market_stats.py --date 2026-12-31
+python fetch_market_stats.py --date 2026-12-31 --save stats_2026-12-31.json
 ```
 
 未指定日期时，抓取最近一个已收盘交易日；若当天是交易日且尚未到 15:05，则使用上一交易日。
@@ -75,11 +87,11 @@ python fetch_market_stats.py --date 2026-12-30 --save stats_2026-12-30.json
 
 ```bash
 python daily_update.py
-python daily_update.py --date 2026-12-30
+python daily_update.py --date 2026-12-31
 python daily_update.py --backfill-only
 ```
 
-`daily_update.py` 会抓取目标交易日并写入 `stats_YYYY-MM-DD.json`，再检查全部历史 JSON，把已经公布的融资净买入补进去，最后重建 Excel 与网页。`--backfill-only` 只做融资补录和本地重建。
+`daily_update.py` 会抓取目标交易日并写入 `stats_YYYY-MM-DD.json`，再检查全部历史 JSON，把已经公布的融资净买入补进去，最后重建 Excel 与网页。关键字段不完整时会中止保存与发布。`--backfill-only` 只做融资补录和本地重建。
 
 ### 导出 Excel 与网页
 

@@ -1,0 +1,796 @@
+{
+  "date": "2026-12-31",
+  "errors": {},
+  "notes": [],
+  "prev_trading_day": "2026-12-30",
+  "sh_index": {
+    "close": 3610.97,
+    "pct": 0.76,
+    "amount_yi": 6041.22,
+    "lwr1": 60.31
+  },
+  "sh_main_flow": {
+    "date": "2026-12-31",
+    "net_yi": 100.11,
+    "pct": 1.66
+  },
+  "market_main_flow": {
+    "date": "2026-12-31",
+    "net_yi": 272.92,
+    "abs_int": 272,
+    "direction": "流入"
+  },
+  "gc007": {
+    "amount_yi": 1730.11,
+    "amount_yi_int": 1730
+  },
+  "pboc": {
+    "announcements": [
+      {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+        "text": "文章来源： 2026-12-31 09:20:30 打印本页 关闭窗口 2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下： 隔夜逆回购操作情况 期限 操作 利率 投标量 中标量 隔夜 1. 25 % 9935 亿元 9935 亿元 中国人民银行"
+      }
+    ],
+    "overnight": 9935,
+    "d7": null,
+    "d14": null,
+    "outright": null
+  },
+  "limit_up": {
+    "total": 77,
+    "cm30": 1,
+    "cm20": 15,
+    "cm10": 61,
+    "text": "1-15-61"
+  },
+  "ladder_counts": {
+    "2": 4,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+  },
+  "hot_industries": [
+    {
+      "industry": "软件开发",
+      "count": 19
+    },
+    {
+      "industry": "IT服务",
+      "count": 11
+    },
+    {
+      "industry": "汽车零部",
+      "count": 6
+    },
+    {
+      "industry": "计算机设",
+      "count": 4
+    },
+    {
+      "industry": "工业金属",
+      "count": 4
+    },
+    {
+      "industry": "军工电子",
+      "count": 3
+    },
+    {
+      "industry": "通信设备",
+      "count": 3
+    }
+  ],
+  "zt_list": [
+    {
+      "code": "002912",
+      "name": "中新赛克",
+      "lbc": 3,
+      "industry": "计算机设",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "002987",
+      "name": "京北方",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 92500,
+      "breaks": 0
+    },
+    {
+      "code": "601068",
+      "name": "中铝国际",
+      "lbc": 2,
+      "industry": "专业工程",
+      "first_seal": 92502,
+      "breaks": 0
+    },
+    {
+      "code": "000890",
+      "name": "法尔胜",
+      "lbc": 1,
+      "industry": "环保设备",
+      "first_seal": 93000,
+      "breaks": 0
+    },
+    {
+      "code": "688435",
+      "name": "英方软件",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 93002,
+      "breaks": 0
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "lbc": 2,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 93003,
+      "breaks": 0
+    },
+    {
+      "code": "600571",
+      "name": "信雅达",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 93025,
+      "breaks": 0
+    },
+    {
+      "code": "000573",
+      "name": "粤宏远Ａ",
+      "lbc": 1,
+      "industry": "房地产开",
+      "first_seal": 93045,
+      "breaks": 1
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 93057,
+      "breaks": 0
+    },
+    {
+      "code": "688132",
+      "name": "邦彦技术",
+      "lbc": 1,
+      "industry": "军工电子",
+      "first_seal": 93135,
+      "breaks": 0
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "lbc": 3,
+      "industry": "软件开发",
+      "first_seal": 93218,
+      "breaks": 1
+    },
+    {
+      "code": "000948",
+      "name": "南天信息",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 93421,
+      "breaks": 0
+    },
+    {
+      "code": "000017",
+      "name": "深中华A",
+      "lbc": 1,
+      "industry": "饰品",
+      "first_seal": 93545,
+      "breaks": 0
+    },
+    {
+      "code": "001208",
+      "name": "华菱线缆",
+      "lbc": 1,
+      "industry": "电网设备",
+      "first_seal": 93712,
+      "breaks": 1
+    },
+    {
+      "code": "603052",
+      "name": "可川科技",
+      "lbc": 1,
+      "industry": "消费电子",
+      "first_seal": 93719,
+      "breaks": 0
+    },
+    {
+      "code": "002343",
+      "name": "慈文传媒",
+      "lbc": 1,
+      "industry": "影视院线",
+      "first_seal": 93812,
+      "breaks": 0
+    },
+    {
+      "code": "605133",
+      "name": "嵘泰股份",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 93905,
+      "breaks": 0
+    },
+    {
+      "code": "688031",
+      "name": "星环科技-U",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 94007,
+      "breaks": 2
+    },
+    {
+      "code": "000938",
+      "name": "紫光股份",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 94206,
+      "breaks": 0
+    },
+    {
+      "code": "301231",
+      "name": "荣信文化",
+      "lbc": 1,
+      "industry": "出版",
+      "first_seal": 94257,
+      "breaks": 2
+    },
+    {
+      "code": "000547",
+      "name": "航天发展",
+      "lbc": 1,
+      "industry": "军工电子",
+      "first_seal": 94324,
+      "breaks": 1
+    },
+    {
+      "code": "603063",
+      "name": "禾望电气",
+      "lbc": 1,
+      "industry": "风电设备",
+      "first_seal": 94505,
+      "breaks": 1
+    },
+    {
+      "code": "600857",
+      "name": "宁波中百",
+      "lbc": 1,
+      "industry": "一般零售",
+      "first_seal": 94525,
+      "breaks": 0
+    },
+    {
+      "code": "003040",
+      "name": "楚天龙",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 94836,
+      "breaks": 0
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 95303,
+      "breaks": 1
+    },
+    {
+      "code": "688262",
+      "name": "国芯科技",
+      "lbc": 1,
+      "industry": "半导体",
+      "first_seal": 95355,
+      "breaks": 1
+    },
+    {
+      "code": "601360",
+      "name": "三六零",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 95508,
+      "breaks": 0
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 95536,
+      "breaks": 1
+    },
+    {
+      "code": "603626",
+      "name": "科森科技",
+      "lbc": 1,
+      "industry": "消费电子",
+      "first_seal": 95722,
+      "breaks": 1
+    },
+    {
+      "code": "002048",
+      "name": "宁波华翔",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 100018,
+      "breaks": 1
+    },
+    {
+      "code": "001311",
+      "name": "多利科技",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 100145,
+      "breaks": 1
+    },
+    {
+      "code": "002338",
+      "name": "奥普光电",
+      "lbc": 1,
+      "industry": "军工电子",
+      "first_seal": 100800,
+      "breaks": 1
+    },
+    {
+      "code": "603373",
+      "name": "安邦护卫",
+      "lbc": 1,
+      "industry": "专业服务",
+      "first_seal": 100837,
+      "breaks": 1
+    },
+    {
+      "code": "600588",
+      "name": "用友网络",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 101728,
+      "breaks": 2
+    },
+    {
+      "code": "603912",
+      "name": "佳力图",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 101945,
+      "breaks": 0
+    },
+    {
+      "code": "002380",
+      "name": "科远智慧",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 103530,
+      "breaks": 2
+    },
+    {
+      "code": "002292",
+      "name": "奥飞娱乐",
+      "lbc": 1,
+      "industry": "文娱用品",
+      "first_seal": 103703,
+      "breaks": 3
+    },
+    {
+      "code": "300302",
+      "name": "同有科技",
+      "lbc": 1,
+      "industry": "计算机设",
+      "first_seal": 104236,
+      "breaks": 0
+    },
+    {
+      "code": "688561",
+      "name": "奇安信-U",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 104253,
+      "breaks": 0
+    },
+    {
+      "code": "002178",
+      "name": "延华智能",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 104621,
+      "breaks": 0
+    },
+    {
+      "code": "603803",
+      "name": "瑞斯康达",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 105029,
+      "breaks": 1
+    },
+    {
+      "code": "001257",
+      "name": "盛龙股份",
+      "lbc": 2,
+      "industry": "小金属",
+      "first_seal": 105048,
+      "breaks": 2
+    },
+    {
+      "code": "603979",
+      "name": "金诚信",
+      "lbc": 1,
+      "industry": "工业金属",
+      "first_seal": 105117,
+      "breaks": 0
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 105332,
+      "breaks": 1
+    },
+    {
+      "code": "002827",
+      "name": "高争民爆",
+      "lbc": 1,
+      "industry": "化学制品",
+      "first_seal": 105818,
+      "breaks": 2
+    },
+    {
+      "code": "002869",
+      "name": "金溢科技",
+      "lbc": 1,
+      "industry": "计算机设",
+      "first_seal": 110357,
+      "breaks": 0
+    },
+    {
+      "code": "601168",
+      "name": "西部矿业",
+      "lbc": 1,
+      "industry": "工业金属",
+      "first_seal": 111030,
+      "breaks": 3
+    },
+    {
+      "code": "603458",
+      "name": "勘设股份",
+      "lbc": 2,
+      "industry": "工程咨询",
+      "first_seal": 112419,
+      "breaks": 0
+    },
+    {
+      "code": "603993",
+      "name": "洛阳钼业",
+      "lbc": 1,
+      "industry": "工业金属",
+      "first_seal": 112735,
+      "breaks": 2
+    },
+    {
+      "code": "000408",
+      "name": "藏格矿业",
+      "lbc": 1,
+      "industry": "农化制品",
+      "first_seal": 112736,
+      "breaks": 1
+    },
+    {
+      "code": "688080",
+      "name": "映翰通",
+      "lbc": 1,
+      "industry": "通信设备",
+      "first_seal": 130001,
+      "breaks": 0
+    },
+    {
+      "code": "603496",
+      "name": "恒为科技",
+      "lbc": 1,
+      "industry": "计算机设",
+      "first_seal": 130113,
+      "breaks": 1
+    },
+    {
+      "code": "000737",
+      "name": "北方铜业",
+      "lbc": 1,
+      "industry": "工业金属",
+      "first_seal": 130218,
+      "breaks": 1
+    },
+    {
+      "code": "002253",
+      "name": "川大智胜",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 130309,
+      "breaks": 2
+    },
+    {
+      "code": "002853",
+      "name": "皮阿诺",
+      "lbc": 1,
+      "industry": "家居用品",
+      "first_seal": 130518,
+      "breaks": 2
+    },
+    {
+      "code": "688651",
+      "name": "盛邦安全",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 130943,
+      "breaks": 2
+    },
+    {
+      "code": "603859",
+      "name": "能科科技",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 131036,
+      "breaks": 0
+    },
+    {
+      "code": "605398",
+      "name": "新炬网络",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 131837,
+      "breaks": 0
+    },
+    {
+      "code": "002164",
+      "name": "宁波东力",
+      "lbc": 1,
+      "industry": "通用设备",
+      "first_seal": 132300,
+      "breaks": 0
+    },
+    {
+      "code": "003033",
+      "name": "征和工业",
+      "lbc": 1,
+      "industry": "摩托车及",
+      "first_seal": 132418,
+      "breaks": 1
+    },
+    {
+      "code": "688229",
+      "name": "博睿数据",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 132435,
+      "breaks": 3
+    },
+    {
+      "code": "301557",
+      "name": "常友科技",
+      "lbc": 1,
+      "industry": "风电设备",
+      "first_seal": 132915,
+      "breaks": 0
+    },
+    {
+      "code": "688030",
+      "name": "山石网科",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 135445,
+      "breaks": 0
+    },
+    {
+      "code": "688158",
+      "name": "优刻得-W",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 135542,
+      "breaks": 1
+    },
+    {
+      "code": "000700",
+      "name": "模塑科技",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 135627,
+      "breaks": 2
+    },
+    {
+      "code": "300768",
+      "name": "迪普科技",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 135815,
+      "breaks": 0
+    },
+    {
+      "code": "603039",
+      "name": "泛微网络",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 135851,
+      "breaks": 0
+    },
+    {
+      "code": "001326",
+      "name": "联域股份",
+      "lbc": 1,
+      "industry": "照明设备",
+      "first_seal": 140209,
+      "breaks": 0
+    },
+    {
+      "code": "920207",
+      "name": "众诚科技",
+      "lbc": 1,
+      "industry": "软件开发",
+      "first_seal": 140641,
+      "breaks": 4
+    },
+    {
+      "code": "300017",
+      "name": "网宿科技",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 140727,
+      "breaks": 0
+    },
+    {
+      "code": "603956",
+      "name": "威派格",
+      "lbc": 1,
+      "industry": "专用设备",
+      "first_seal": 140917,
+      "breaks": 0
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "lbc": 1,
+      "industry": "汽车零部",
+      "first_seal": 141327,
+      "breaks": 0
+    },
+    {
+      "code": "605566",
+      "name": "福莱蒽特",
+      "lbc": 1,
+      "industry": "化学制品",
+      "first_seal": 141547,
+      "breaks": 0
+    },
+    {
+      "code": "600131",
+      "name": "国网信通",
+      "lbc": 1,
+      "industry": "IT服务Ⅱ",
+      "first_seal": 141747,
+      "breaks": 1
+    },
+    {
+      "code": "605255",
+      "name": "天普股份",
+      "lbc": 3,
+      "industry": "汽车零部",
+      "first_seal": 141914,
+      "breaks": 8
+    },
+    {
+      "code": "600135",
+      "name": "乐凯胶片",
+      "lbc": 1,
+      "industry": "塑料",
+      "first_seal": 145235,
+      "breaks": 0
+    }
+  ],
+  "limit_down_pool": {
+    "total": 16,
+    "codes": [
+      "605300",
+      "002663",
+      "003016",
+      "000797",
+      "600383",
+      "000926",
+      "002596",
+      "002269",
+      "600325",
+      "603863",
+      "002146",
+      "600567",
+      "000980",
+      "002086",
+      "600606",
+      "002607"
+    ]
+  },
+  "market_daily": {
+    "yizi_codes": [
+      "sh.600187",
+      "sh.601068",
+      "sh.603138",
+      "sz.002912",
+      "sz.002987"
+    ],
+    "yizi_non_st": [
+      "sh.601068",
+      "sh.603138",
+      "sz.002912",
+      "sz.002987"
+    ],
+    "down_20cm_limit": 4,
+    "down_10pct_like": 24,
+    "down_10_to_20": 5,
+    "down_10cm_limit": 17,
+    "st_limit_down": 22,
+    "universe": 5219
+  },
+  "ladder_text": "4+3+0+0+0+0+4",
+  "down_text": "-4+24+5",
+  "margin": {
+    "date": null,
+    "requested": "2026-12-31",
+    "latest_available": "2026-12-30",
+    "latest_net_buy_yi": -81.16
+  },
+  "if_positions": {
+    "contract": "IF2701",
+    "long": 12291,
+    "long_chg": -360,
+    "short": 9674,
+    "short_chg": -227,
+    "total_long": null,
+    "all": {
+      "IF2701": {
+        "long": 12291,
+        "long_chg": -360,
+        "short": 9674,
+        "short_chg": -227,
+        "total_long": null
+      },
+      "IF2702": {
+        "long": 2053,
+        "long_chg": 666,
+        "short": 1262,
+        "short_chg": -9,
+        "total_long": null
+      },
+      "IF2703": {
+        "long": 19485,
+        "long_chg": -1305,
+        "short": 29237,
+        "short_chg": -1194,
+        "total_long": null
+      },
+      "IF2706": {
+        "long": 6124,
+        "long_chg": 241,
+        "short": 17284,
+        "short_chg": 65,
+        "total_long": null
+      }
+    }
+  },
+  "data_sources": {
+    "sh_index_and_gc007": "腾讯 newfqkline/get 与 qt.gtimg.cn（a-stock-data 备用口径）",
+    "fund_flow": "东方财富移动数据中心 emdatah5.eastmoney.com/dc/ZJLX/getDBHistoryData",
+    "market_daily": "腾讯全市场收盘快照；腾讯行情快照与腾讯排行交叉核对",
+    "other": "原有数据源"
+  }
+}

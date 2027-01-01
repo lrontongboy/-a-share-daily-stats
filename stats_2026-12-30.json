@@ -466,10 +466,9 @@
   "ladder_text": "7+1+0+0+0+0+3",
   "down_text": "-3+64+18",
   "margin": {
-    "date": null,
-    "requested": "2026-12-30",
-    "latest_available": "2026-12-29",
-    "latest_net_buy_yi": -8.75
+    "date": "2026-12-30",
+    "net_buy_yi": -81.16,
+    "balance_yi": 21510.17
   },
   "if_positions": {
     "contract": "IF2701",
